@@ -1,0 +1,15 @@
+---
+import { AccountPage } from '@/components/account/AccountPage';
+import { Notice } from '@/components/ui/Notice';
+import { PageTitle } from '@/components/ui/PageTitle';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Minha Conta" noindex>
+  <PageTitle title="Minha Conta" />
+  <div class="container account-page">
+    <AccountPage client:only="preact">
+      <Notice slot="fallback">Carregando…</Notice>
+    </AccountPage>
+  </div>
+</BaseLayout>
