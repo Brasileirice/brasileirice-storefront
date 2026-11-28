@@ -404,8 +404,200 @@
     document.addEventListener('br:shipping', render);
   }
 
+  /* ---------------- CHECKOUT ---------------- */
+  const UFS = [['AC', 'Acre'], ['AL', 'Alagoas'], ['AP', 'Amapá'], ['AM', 'Amazonas'], ['BA', 'Bahia'], ['CE', 'Ceará'], ['DF', 'Distrito Federal'], ['ES', 'Espírito Santo'], ['GO', 'Goiás'], ['MA', 'Maranhão'], ['MT', 'Mato Grosso'], ['MS', 'Mato Grosso do Sul'], ['MG', 'Minas Gerais'], ['PA', 'Pará'], ['PB', 'Paraíba'], ['PR', 'Paraná'], ['PE', 'Pernambuco'], ['PI', 'Piauí'], ['RJ', 'Rio de Janeiro'], ['RN', 'Rio Grande do Norte'], ['RS', 'Rio Grande do Sul'], ['RO', 'Rondônia'], ['RR', 'Roraima'], ['SC', 'Santa Catarina'], ['SP', 'São Paulo'], ['SE', 'Sergipe'], ['TO', 'Tocantins']];
+
+  function addressFields(prefix, withEmail) {
+    const ufOpts = `<option value="">Selecione uma opção…</option>` + UFS.map(([v, n]) => `<option value="${v}"${v === 'SP' ? ' selected' : ''}>${n}</option>`).join('');
+    const req = '<abbr class="required" title="obrigatório">*</abbr>';
+    return `<div class="fields">
+      <p class="field field--half"><label for="${prefix}_first_name">Nome ${req}</label><input id="${prefix}_first_name" name="${prefix}_first_name" autocomplete="given-name" required></p>
+      <p class="field field--half"><label for="${prefix}_last_name">Sobrenome ${req}</label><input id="${prefix}_last_name" name="${prefix}_last_name" autocomplete="family-name" required></p>
+      <p class="field"><label for="${prefix}_country">País ${req}</label><select id="${prefix}_country" name="${prefix}_country"><option value="BR" selected>Brasil</option></select></p>
+      <p class="field"><label for="${prefix}_postcode">CEP ${req}</label><input id="${prefix}_postcode" name="${prefix}_postcode" inputmode="numeric" autocomplete="postal-code" required><span class="field-hint" data-cep-hint></span></p>
+      <p class="field"><label for="${prefix}_address_1">Endereço ${req}</label><input id="${prefix}_address_1" name="${prefix}_address_1" placeholder="Nome da rua e número da casa" autocomplete="address-line1" required><input id="${prefix}_address_2" name="${prefix}_address_2" placeholder="Apartamento, suíte, sala, etc. (opcional)" autocomplete="address-line2" aria-label="Complemento (opcional)"></p>
+      <p class="field"><label for="${prefix}_city">Cidade ${req}</label><input id="${prefix}_city" name="${prefix}_city" autocomplete="address-level2" required></p>
+      <p class="field"><label for="${prefix}_state">Estado ${req}</label><select id="${prefix}_state" name="${prefix}_state" autocomplete="address-level1" required>${ufOpts}</select></p>
+      <p class="field"><label for="${prefix}_phone">Telefone <span class="optional">(opcional)</span></label><input id="${prefix}_phone" name="${prefix}_phone" type="tel" autocomplete="tel"></p>
+      ${withEmail ? `<p class="field"><label for="${prefix}_email">Endereço de e-mail ${req}</label><input id="${prefix}_email" name="${prefix}_email" type="email" autocomplete="email" required></p>` : ''}
+    </div>`;
+  }
+
+  function bindCep(prefix, root) {
+    const cep = $(`#${prefix}_postcode`, root), hint = $('[data-cep-hint]', cep.parentElement);
+    cep.addEventListener('input', () => { cep.value = Shipping.formatCep(cep.value); });
+    cep.addEventListener('change', async () => {
+      const d = Shipping.cleanCep(cep.value);
+      if (d.length !== 8) return;
+      hint.textContent = 'Buscando endereço…';
+      const a = await Shipping.lookup(d);
+      if (a) {
+        const addr = $(`#${prefix}_address_1`, root);
+        if (!addr.value) addr.value = [a.logradouro, a.bairro].filter(Boolean).join(', ') + (a.logradouro ? ', ' : '');
+        $(`#${prefix}_city`, root).value = a.localidade || '';
+        $(`#${prefix}_state`, root).value = a.uf || '';
+        hint.textContent = '';
+        addr.focus();
+      } else hint.textContent = 'CEP não encontrado — preencha o endereço manualmente.';
+      if (prefix === 'billing' && !$('#ship_different').checked || prefix === 'shipping') {
+        Shipping.save({ cep: d, address: a ? [a.logradouro, a.localidade, a.uf].filter(Boolean).join(', ') : '' });
+      }
+    });
+  }
+
+  function initCheckout() {
+    const root = $('#checkout-root');
+    if (!Cart.items().length && !params().get('pedido')) {
+      root.innerHTML = `<div class="notice">Seu carrinho está vazio.</div><div class="cart-empty"><a class="btn" href="loja.html">Retornar para a loja</a></div>`;
+      return;
+    }
+    if (params().get('pedido')) { renderThankYou(root, params().get('pedido')); return; }
+
+    const saved = store.get('customer', {});
+    root.innerHTML = `
+      <div class="notice">Tem um cupom? <a href="#" data-show-coupon>Clique aqui para digitar seu cupom</a></div>
+      <form class="coupon-box" data-coupon-box><p>Se você tiver um cupom de desconto, aplique abaixo.</p><input type="text" placeholder="Código do cupom" aria-label="Código do cupom"><button class="btn" type="submit">Aplicar cupom</button></form>
+      <form id="checkout-form" class="checkout-grid" novalidate>
+        <div>
+          <h3>Detalhes de cobrança</h3>
+          ${addressFields('billing', true)}
+          <h3 style="margin-top:20px"><label class="ship-different"><input type="checkbox" id="ship_different"> <span>Entregar em um endereço diferente?</span></label></h3>
+          <div class="shipping-fields">${addressFields('shipping', false)}</div>
+          <h3>Informação adicional</h3>
+          <div class="fields"><p class="field"><label for="order_comments">Observações do pedido <span class="optional">(opcional)</span></label><textarea id="order_comments" name="order_comments" placeholder="Observações sobre seu pedido, ex.: observações especiais sobre entrega."></textarea></p></div>
+        </div>
+        <div class="order-review">
+          <h3>Seu pedido</h3>
+          <div class="order-review__box">
+            <div id="review"></div>
+            <ul class="payment-methods">
+              <li class="is-active"><label><input type="radio" name="payment" value="Cartão de crédito" checked> Cartão de crédito <span class="pm-badges"><span>VISA</span><span>MC</span><span>ELO</span></span></label><p class="pm-desc">Pague com um toque. Após finalizar, enviamos o link de pagamento seguro do Mercado Pago pelo WhatsApp.</p></li>
+              <li><label><input type="radio" name="payment" value="Pix"> Pix</label><p class="pm-desc">Aprovação imediata. A chave Pix e o QR Code são enviados pelo WhatsApp após finalizar o pedido.</p></li>
+              <li><label><input type="radio" name="payment" value="Mercado Pago"> Mercado Pago</label><p class="pm-desc">Use o saldo da sua conta Mercado Pago, boleto ou parcelamento.</p></li>
+            </ul>
+            <p class="privacy">Seus dados pessoais serão usados para processar seu pedido, apoiar sua experiência em todo este site e para outros fins descritos em nossa <a href="seguranca.html">política de privacidade</a>.</p>
+            <label class="terms"><input type="checkbox" id="terms" required> <span>Li e concordo com o(s) <a href="trocas-e-devolucoes.html" target="_blank">termos e condições</a> do site <span style="color:red">*</span></span></label>
+            <button type="submit" class="place-order">Finalizar pedido</button>
+          </div>
+        </div>
+      </form>`;
+
+    /* Preenche com dados salvos */
+    Object.entries(saved).forEach(([k, v]) => { const el = $(`[name="${k}"]`, root); if (el && v) el.value = v; });
+    const st = Shipping.state();
+    if (st.cep && !$('#billing_postcode').value) $('#billing_postcode').value = Shipping.formatCep(st.cep);
+
+    bindCep('billing', root); bindCep('shipping', root);
+    $('#ship_different').addEventListener('change', (e) => $('.shipping-fields').classList.toggle('is-open', e.target.checked));
+    $('[data-show-coupon]').addEventListener('click', (e) => { e.preventDefault(); $('[data-coupon-box]').classList.toggle('is-open'); });
+    $('[data-coupon-box]').addEventListener('submit', (e) => {
+      e.preventDefault(); const c = $('input', e.target).value.trim();
+      showErrors([c ? `O cupom "${esc(c)}" não existe!` : 'Insira um código de cupom.']);
+    });
+    $$('.payment-methods input').forEach((r) => r.addEventListener('change', () => $$('.payment-methods li').forEach((li) => li.classList.toggle('is-active', $('input', li).checked))));
+
+    const renderReview = () => {
+      const items = Cart.items(); const sh = Shipping.selected();
+      $('#review').innerHTML = `<table class="review-table">
+        <thead><tr><th>Produto</th><th>Subtotal</th></tr></thead>
+        <tbody>${items.map((i) => `<tr><td>${esc(Cart.itemName(i))} <strong class="product-quantity">× ${i.qty}</strong></td><td>${moneyHTML(i.price * i.qty)}</td></tr>`).join('')}</tbody>
+        <tfoot>
+          <tr><th>Subtotal</th><td>${moneyHTML(Cart.subtotal())}</td></tr>
+          <tr><th>Envio</th><td id="co-shipping" style="text-align:left">${shippingBlock('co_shipping')}</td></tr>
+          <tr><th>Total</th><td><strong>${moneyHTML(Cart.total())}</strong></td></tr>
+        </tfoot></table>`;
+      bindShipping($('#co-shipping'));
+    };
+    renderReview();
+    document.addEventListener('br:shipping', renderReview);
+    document.addEventListener('br:cart', () => { if (!Cart.items().length) location.reload(); else renderReview(); });
+
+    const showErrors = (errs) => {
+      $$('.notice--error', root).forEach((n) => n.remove());
+      const n = document.createElement('div'); n.className = 'notice notice--error'; n.setAttribute('role', 'alert');
+      n.innerHTML = errs.map((e) => `<div>${e}</div>`).join('');
+      root.prepend(n); n.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    $('#checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target; const errs = [];
+      const shipDiff = $('#ship_different').checked;
+      $$('.field', form).forEach((f) => f.classList.remove('has-error'));
+      $$('[required]', form).forEach((el) => {
+        if (el.closest('.shipping-fields') && !shipDiff) return;
+        if (el.type === 'checkbox') return;
+        const label = $('label', el.closest('.field'));
+        if (!el.value.trim()) { errs.push(`<strong>${label ? label.textContent.replace('*', '').trim() : el.name}</strong> é um campo obrigatório.`); el.closest('.field').classList.add('has-error'); }
+      });
+      const email = $('#billing_email');
+      if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { errs.push('<strong>Endereço de e-mail</strong> não é válido.'); email.closest('.field').classList.add('has-error'); }
+      if (Shipping.cleanCep($('#billing_postcode').value).length !== 8) errs.push('<strong>CEP</strong> não é um CEP válido.');
+      if (!Shipping.selected()) errs.push('Selecione uma forma de entrega (calcule o frete pelo CEP).');
+      if (!$('#terms').checked) errs.push('Leia e aceite os termos e condições para prosseguir com seu pedido.');
+      if (errs.length) { showErrors(errs); return; }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      store.set('customer', Object.fromEntries(Object.entries(data).filter(([k]) => /^billing_|^shipping_/.test(k))));
+      const items = Cart.items(); const sh = Shipping.selected();
+      const order = {
+        number: String(Date.now()).slice(-6), date: new Date().toLocaleDateString('pt-BR'),
+        items, subtotal: Cart.subtotal(), shipping: sh, total: Cart.total(), payment: data.payment,
+        email: data.billing_email, name: `${data.billing_first_name} ${data.billing_last_name}`,
+        address: shipDiff
+          ? [data.shipping_address_1, data.shipping_address_2, `${data.shipping_city}-${data.shipping_state}`, `CEP ${data.shipping_postcode}`].filter(Boolean).join(', ')
+          : [data.billing_address_1, data.billing_address_2, `${data.billing_city}-${data.billing_state}`, `CEP ${data.billing_postcode}`].filter(Boolean).join(', '),
+        phone: data.billing_phone, notes: data.order_comments, status: 'Aguardando pagamento'
+      };
+      store.set('orders', [order, ...store.get('orders', [])]);
+      const msg = [
+        `Olá, *Brasileirice*! Quero finalizar o pedido *#${order.number}*:`, '',
+        ...items.map((i) => `• ${Cart.itemName(i)} × ${i.qty} — ${money(i.price * i.qty)}`), '',
+        `Subtotal: ${money(order.subtotal)}`,
+        `Frete (${sh.name}, ${sh.days} dias úteis): ${money(sh.cost)}`,
+        `*Total: ${money(order.total)}*`, '',
+        `Pagamento: ${order.payment}`,
+        `Nome: ${order.name}`, `E-mail: ${order.email}`, order.phone ? `Telefone: ${order.phone}` : null,
+        `Entrega: ${order.address.replace(/\s+/g, ' ')}`, order.notes ? `Obs.: ${order.notes}` : null
+      ].filter((l) => l !== null).join('\n');
+      order.whatsapp = `https://api.whatsapp.com/send?phone=${STORE.whatsapp}&text=${encodeURIComponent(msg)}`;
+      store.set('orders', [order, ...store.get('orders', []).slice(1)]);
+      Cart.clear();
+      window.open(order.whatsapp, '_blank', 'noopener');
+      location.href = `checkout.html?pedido=${order.number}`;
+    });
+  }
+
+  function renderThankYou(root, number) {
+    const o = store.get('orders', []).find((x) => x.number === number);
+    if (!o) { root.innerHTML = '<div class="notice">Pedido não encontrado.</div>'; return; }
+    $('.page-title h1').textContent = 'Pedido recebido';
+    root.innerHTML = `<div class="order-done">
+        <div class="check">${ICONS.check}</div>
+        <h2>Obrigado. Seu pedido foi recebido.</h2>
+        <p>Enviamos o resumo para o nosso WhatsApp. Se a conversa não abriu, <a href="${o.whatsapp}" target="_blank" rel="noopener"><strong>clique aqui para enviar</strong></a>.</p>
+        <ul class="order-overview">
+          <li>Número do pedido:<strong>#${o.number}</strong></li>
+          <li>Data:<strong>${o.date}</strong></li>
+          <li>E-mail:<strong>${esc(o.email)}</strong></li>
+          <li>Total:<strong>${money(o.total)}</strong></li>
+          <li>Método de pagamento:<strong>${esc(o.payment)}</strong></li>
+        </ul>
+      </div>
+      <div class="panel" style="max-width:720px;margin:0 auto">
+        <h2>Detalhes do pedido</h2>
+        <table class="review-table"><tbody>
+          ${o.items.map((i) => `<tr><td>${esc(Cart.itemName(i))} <strong class="product-quantity">× ${i.qty}</strong></td><td>${money(i.price * i.qty)}</td></tr>`).join('')}
+          <tr><th>Subtotal</th><td>${money(o.subtotal)}</td></tr>
+          <tr><th>Envio</th><td>${money(o.shipping.cost)} via ${esc(o.shipping.name)}</td></tr>
+          <tr><th>Total</th><td><strong>${money(o.total)}</strong></td></tr>
+        </tbody></table>
+        <p style="margin-top:20px"><a class="btn" href="loja.html">Continuar comprando</a></p>
+      </div>`;
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    ({ home: initHome, shop: initShop, product: initProduct, cart: initCart }[page] || (() => {}))();
+    ({ home: initHome, shop: initShop, product: initProduct, cart: initCart, checkout: initCheckout }[page] || (() => {}))();
     Layout.observeReveal(document);
   });
 })();
