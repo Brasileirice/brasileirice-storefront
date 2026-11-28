@@ -596,8 +596,69 @@
       </div>`;
   }
 
+  /* ---------------- MINHA CONTA ---------------- */
+  function initAccount() {
+    const root = $('#account-root');
+    const user = store.get('user', null);
+    if (!user) {
+      root.innerHTML = `<div class="account-grid">
+        <div><h2>Acessar</h2>
+          <form class="account-box" id="login-form" novalidate>
+            <p class="field"><label for="login-user">Nome de usuário ou endereço de e-mail <span class="required">*</span></label><input id="login-user" autocomplete="username" required></p>
+            <p class="field"><label for="login-pass">Senha <span class="required">*</span></label><input id="login-pass" type="password" autocomplete="current-password" required></p>
+            <label class="remember"><input type="checkbox"> Lembrar-me</label>
+            <button class="btn btn--solid" type="submit">Acessar</button>
+            <p style="margin:14px 0 0"><a href="contato.html">Perdeu sua senha?</a></p>
+          </form></div>
+        <div><h2>Cadastre-se</h2>
+          <form class="account-box" id="register-form" novalidate>
+            <p class="field"><label for="reg-email">Endereço de e-mail <span class="required">*</span></label><input id="reg-email" type="email" autocomplete="email" required></p>
+            <p style="margin-top:14px">Um link para definir uma nova senha será enviado para o seu endereço de e-mail.</p>
+            <p class="privacy">Seus dados pessoais serão usados para apoiar sua experiência em todo este site, para gerenciar o acesso a sua conta e para outros fins descritos em nossa <a href="seguranca.html">política de privacidade</a>.</p>
+            <button class="btn btn--solid" type="submit">Cadastre-se</button>
+          </form></div>
+      </div>`;
+      const enter = (email) => { store.set('user', { email, since: new Date().toLocaleDateString('pt-BR') }); location.reload(); };
+      const err = (form, msg) => { $$('.notice', form.parentElement).forEach((n) => n.remove()); form.insertAdjacentHTML('beforebegin', `<div class="notice notice--error" role="alert">${msg}</div>`); };
+      $('#login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = $('#login-user').value.trim(), pw = $('#login-pass').value;
+        if (!u || !pw) return err(e.target, '<strong>Erro:</strong> nome de usuário e senha são obrigatórios.');
+        enter(u);
+      });
+      $('#register-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const em = $('#reg-email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return err(e.target, '<strong>Erro:</strong> informe um endereço de e-mail válido.');
+        enter(em);
+      });
+      return;
+    }
+    const orders = store.get('orders', []);
+    const view = params().get('aba') || 'painel';
+    const nav = [['painel', 'Painel'], ['pedidos', 'Pedidos'], ['enderecos', 'Endereços'], ['detalhes', 'Detalhes da conta']];
+    const c = store.get('customer', {});
+    let content = '';
+    if (view === 'pedidos') {
+      content = orders.length ? `<table class="orders-table"><thead><tr><th>Pedido</th><th>Data</th><th>Status</th><th>Total</th><th></th></tr></thead><tbody>
+        ${orders.map((o) => `<tr><td>#${o.number}</td><td>${o.date}</td><td>${esc(o.status)}</td><td>${money(o.total)} para ${o.items.reduce((s, i) => s + i.qty, 0)} item(s)</td><td><a class="btn" style="padding:10px 14px" href="checkout.html?pedido=${o.number}">Visualizar</a></td></tr>`).join('')}
+        </tbody></table>` : `<div class="notice">Nenhum pedido foi feito ainda. <a href="loja.html">Navegar pelos produtos</a></div>`;
+    } else if (view === 'enderecos') {
+      content = `<p>Os endereços a seguir serão usados na página de finalizar pedido.</p><h3>Endereço de cobrança</h3><address style="font-style:normal">${c.billing_first_name ? esc(`${c.billing_first_name} ${c.billing_last_name}`) + '<br>' + esc(c.billing_address_1 || '') + '<br>' + esc(`${c.billing_city || ''} - ${c.billing_state || ''}`) + '<br>' + esc(c.billing_postcode || '') : 'Você ainda não definiu este tipo de endereço.'}</address>`;
+    } else if (view === 'detalhes') {
+      content = `<p><strong>E-mail:</strong> ${esc(user.email)}</p><p><strong>Cliente desde:</strong> ${esc(user.since)}</p>`;
+    } else {
+      content = `<p>Olá <strong>${esc(user.email)}</strong> (não é <strong>${esc(user.email)}</strong>? <button class="link-btn" data-logout>Sair</button>)</p>
+        <p>A partir do painel de controle de sua conta, você pode ver suas <a href="minha-conta.html?aba=pedidos">compras recentes</a>, gerenciar seus <a href="minha-conta.html?aba=enderecos">endereços de entrega e faturamento</a>, e <a href="minha-conta.html?aba=detalhes">editar sua senha e detalhes da conta</a>.</p>`;
+    }
+    root.innerHTML = `<div class="account-dashboard">
+      <nav><ul class="account-nav">${nav.map(([k, n]) => `<li class="${k === view ? 'is-active' : ''}"><a href="minha-conta.html?aba=${k}">${n}</a></li>`).join('')}<li><button type="button" data-logout>Sair</button></li></ul></nav>
+      <div>${content}</div></div>`;
+    $$('[data-logout]', root).forEach((b) => b.addEventListener('click', () => { localStorage.removeItem('br_user'); location.href = 'minha-conta.html'; }));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    ({ home: initHome, shop: initShop, product: initProduct, cart: initCart, checkout: initCheckout }[page] || (() => {}))();
+    ({ home: initHome, shop: initShop, product: initProduct, cart: initCart, checkout: initCheckout, account: initAccount }[page] || (() => {}))();
     Layout.observeReveal(document);
   });
 })();

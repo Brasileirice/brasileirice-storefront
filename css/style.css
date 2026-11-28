@@ -796,6 +796,25 @@ body.drawer-open .drawer { transform: none; }
 .order-overview strong { display: block; font-size: 15px; text-transform: none; letter-spacing: 0; color: #000; margin-top: 4px; }
 
 /* =========================================================
+   MINHA CONTA
+   ========================================================= */
+.account-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.account-grid h2 { font-size: 32px; }
+.account-box { border: 1px solid var(--line); padding: 26px; }
+.account-box .field + .field { margin-top: 14px; }
+.account-box .btn { margin-top: 18px; }
+.remember { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 500; }
+.account-dashboard { display: grid; grid-template-columns: 240px 1fr; gap: 48px; }
+.account-nav li a, .account-nav li button {
+  display: block; width: 100%; text-align: left; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line);
+  background: none; color: var(--ink); font-weight: 600;
+}
+.account-nav li.is-active a, .account-nav li a:hover, .account-nav li button:hover { color: var(--gold); }
+.orders-table { width: 100%; border-collapse: collapse; }
+.orders-table th, .orders-table td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.orders-table th { color: #000; font-weight: 700; }
+
+/* =========================================================
    ANIMAÇÕES DE ENTRADA
    ========================================================= */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
