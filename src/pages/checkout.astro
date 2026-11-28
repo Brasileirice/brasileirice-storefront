@@ -1,0 +1,17 @@
+---
+import { CheckoutPage } from '@/components/checkout/CheckoutPage';
+import { Notice } from '@/components/ui/Notice';
+import { PageTitle } from '@/components/ui/PageTitle';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Checkout" noindex>
+  <CheckoutPage client:only="preact">
+    <Fragment slot="fallback">
+      <PageTitle title="Checkout" />
+      <div class="container checkout-page">
+        <Notice>Carregando…</Notice>
+      </div>
+    </Fragment>
+  </CheckoutPage>
+</BaseLayout>
