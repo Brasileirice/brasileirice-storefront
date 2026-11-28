@@ -1,0 +1,37 @@
+---
+import { Icon } from '@/components/ui/Icon';
+import type { IconName } from '@/components/ui/icons';
+
+const highlights: Array<{ icon: IconName; title: string; text: string }> = [
+  {
+    icon: 'lock',
+    title: 'Pagamentos Seguros',
+    text: 'Compre com confiança, sabendo que suas transações estão protegidas.',
+  },
+  {
+    icon: 'truck',
+    title: 'Frete',
+    text: 'O frete é consultado no momento da compra, de acordo com o CEP e as opções de entrega disponíveis.',
+  },
+  {
+    icon: 'undo',
+    title: 'Devoluções fáceis',
+    text: 'Com o nosso sistema de Devoluções Fáceis e sem complicações, mudar de ideia nunca foi tão fácil.',
+  },
+  {
+    icon: 'mapPin',
+    title: 'Acompanhamento de pedidos',
+    text: 'Após a compra, acompanhe o status da entrega pelo código que iremos te informar.',
+  },
+];
+---
+
+<section class="container icon-boxes">
+  {highlights.map((item) => (
+    <div class="icon-box reveal">
+      <Icon name={item.icon} />
+      <h3>{item.title}</h3>
+      <p>{item.text}</p>
+    </div>
+  ))}
+</section>

@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = (async () => {
+  const policies = await getCollection('policies');
+  return policies.map((policy) => ({ params: { policy: policy.id }, props: { entry: policy } }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props as Props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title}>
+  <article class="container policy">
+    <h1 class="policy__title">{entry.data.heading}</h1>
+    <Content />
+  </article>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import { Icon } from '@/components/ui/Icon';
+import { STORE } from '@/config/store';
+import { whatsappUrl } from '@/lib/whatsapp';
+---
+
+<div class="contact-info reveal">
+  <div class="info-grid">
+    <div>
+      <h6>Telefone fixo</h6>
+      <p>
+        <a href={STORE.phone.href} style="color:inherit">
+          {STORE.phone.label}
+        </a>
+      </p>
+    </div>
+    <div>
+      <h6>Whatsapp</h6>
+      <p>
+        <a
+          href={whatsappUrl(STORE.whatsapp.number)}
+          target="_blank"
+          rel="noopener"
+          style="color:inherit"
+        >
+          {STORE.whatsapp.label}
+        </a>
+      </p>
+    </div>
+    <div>
+      <h6>Email</h6>
+      <p>
+        <a href={`mailto:${STORE.email}`} style="color:inherit">
+          {STORE.email}
+        </a>
+      </p>
+    </div>
+  </div>
+  <div class="contact-address">
+    <h6>Endereço</h6>
+    <p>
+      {STORE.address.full}
+      <br />
+      {STORE.address.postcode}
+    </p>
+  </div>
+  <div class="contact-social">
+    <h6>Nos siga nas redes sociais</h6>
+    <a href={STORE.social.facebook} target="_blank" rel="noopener" aria-label="Facebook">
+      <Icon name="facebookF" />
+    </a>
+    <a href={STORE.social.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+      <Icon name="instagram" />
+    </a>
+  </div>
+</div>

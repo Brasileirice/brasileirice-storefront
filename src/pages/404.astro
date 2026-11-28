@@ -1,0 +1,15 @@
+---
+import { PageTitle } from '@/components/ui/PageTitle';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { routes } from '@/lib/routes';
+---
+
+<BaseLayout title="Página não encontrada" noindex>
+  <PageTitle title="Página não encontrada" trail={[]} />
+  <div class="container cart-page">
+    <div class="empty-state">O endereço que você acessou não existe ou mudou.</div>
+    <a class="btn" href={routes.shop()}>
+      Ir para a loja
+    </a>
+  </div>
+</BaseLayout>

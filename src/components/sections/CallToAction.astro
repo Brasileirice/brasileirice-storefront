@@ -1,0 +1,18 @@
+---
+import background from '@/assets/images/banners/chamada-verao.jpeg';
+import { routes } from '@/lib/routes';
+import { backgroundImage } from '@/server/images';
+---
+
+<section class="cta" style={await backgroundImage(background)}>
+  <div class="container">
+    <div class="cta-box reveal">
+      <h6>Explore</h6>
+      <h2>Eleve seu estilo e viva o melhor do verão!</h2>
+      <p>Descubra nossas coleções e encontre a peça perfeita para brilhar sob o sol.</p>
+      <a class="btn btn--light" href={routes.shop()}>
+        Compre agora
+      </a>
+    </div>
+  </div>
+</section>

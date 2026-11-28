@@ -1,0 +1,14 @@
+---
+import { STORE } from '@/config/store';
+
+const query = encodeURIComponent(STORE.address.full);
+---
+
+<section class="map" aria-label="Mapa">
+  <iframe
+    src={`https://maps.google.com/maps?q=${query}&t=m&z=12&output=embed&iwloc=near`}
+    title={STORE.address.full}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+</section>
