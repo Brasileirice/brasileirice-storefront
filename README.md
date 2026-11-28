@@ -1,58 +1,78 @@
-# Brasileirice — site estático
+# Brasileirice — loja virtual
 
-Réplica do site WordPress/WooCommerce **brasileirice.com.br** feita só com **HTML, CSS e JavaScript** (sem framework, sem build).
+Front-end da loja **Brasileirice** (moda praia), feito com [Astro](https://astro.build),
+[Preact](https://preactjs.com) e TypeScript. O build gera um site estático.
 
-## Como rodar
+## Requisitos
 
-Qualquer servidor estático serve. Exemplo com Python:
+Node.js 24 (mínimo 22.23.4).
 
-```powershell
-python -m http.server 5510
-```
+## Comandos
 
-Depois abra <http://localhost:5510>. Também funciona direto no GitHub Pages, Netlify, Vercel etc.
+| Comando             | O que faz                                                  |
+| ------------------- | ---------------------------------------------------------- |
+| `npm install`       | Instala as dependências                                    |
+| `npm run dev`       | Servidor de desenvolvimento em <http://localhost:4321>     |
+| `npm run build`     | Gera o site em `dist/`                                     |
+| `npm run preview`   | Serve o conteúdo de `dist/`                                |
+| `npm test`          | Testes das regras de negócio e dos serviços                |
+| `npm run lint`      | ESLint                                                     |
+| `npm run typecheck` | Verificação de tipos (inclui arquivos `.astro`)            |
+| `npm run format`    | Formata o código com Prettier                              |
+| `npm run check`     | Tudo o que a CI roda: formato, lint, tipos, testes e build |
 
 ## Estrutura
 
 ```
-index.html                 Home (carrossel, Novidades, Acessórios, Resortwear)
-loja.html                  Loja: ?categoria=tops  ?s=busca  ?orderby=price  ?pagina=2
-produto.html               Produto: ?p=slug-do-produto (aceita ?tamanho=m para pré-selecionar)
-carrinho.html              Carrinho completo com cupom e cálculo de frete
-checkout.html              Finalização do pedido (envia o pedido pelo WhatsApp)
-minha-conta.html           Login / cadastro / painel com pedidos
-sobre.html, contato.html   Páginas institucionais
-entrega-e-frete.html, pagamento.html, seguranca.html,
-trocas-e-devolucoes.html, direito-de-arrependimento.html   Políticas
-
-css/style.css              Todo o visual (cores, fontes e medidas copiadas do original)
-js/data.js                 Produtos, variações, estoque, categorias e textos das políticas
-js/app.js                  Cabeçalho, rodapé, carrinho lateral, busca, frete, botões flutuantes
-js/pages.js                Lógica de cada página
-assets/img/                Imagens baixadas do site original
+src/
+  pages/        Rotas (uma URL por produto e por categoria)
+  layouts/      Esqueleto HTML comum
+  components/   Componentes .astro (estáticos) e .tsx (interativos)
+  domain/       Regras de negócio puras: catálogo, carrinho, frete, checkout, pedido
+  services/     Acesso a dados, atrás de contratos (aqui entra o back-end)
+  stores/       Estado compartilhado entre componentes
+  server/       Leitura do catálogo e imagens durante o build
+  content/      Produtos, categorias e políticas
+  config/       Dados da loja, frete e destaques da home
+  assets/       Imagens (otimizadas no build)
+  styles/       CSS por componente e por página
+  lib/          Utilidades
+tests/          Testes (Vitest)
 ```
 
-Cabeçalho e rodapé são montados por `js/app.js`, então editar o menu ou o rodapé ali muda todas as páginas.
+As decisões de arquitetura e o que o back-end precisa entregar estão em
+[docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
-## Editando produtos
+## Editando o conteúdo
 
-Tudo fica em `js/data.js` (`window.BR_DATA.products`). Cada produto tem `name`, `price`, `categories`,
-`images` (`full` = foto grande, `thumb` = 300×420), `attributes` (Tamanho, Cor) e `variations`
-(uma por combinação, com `price`, `in_stock` e `stock`). Uma variação com preço `0` aparece riscada,
-igual ao comportamento do WooCommerce.
+- **Produto:** um arquivo em `src/content/products/`. O nome do arquivo vira a URL
+  (`top-rafa-gerbera.json` → `/produto/top-rafa-gerbera/`). Uma variação com preço `0`
+  aparece riscada.
+- **Categorias:** `src/content/categories.json`.
+- **Políticas:** arquivos Markdown em `src/content/policies/`.
+- **Contatos, endereço e redes sociais:** `src/config/store.ts`.
+- **Banners e "Novidades":** `src/config/home.ts`.
 
-A lista **Novidades** da home é `BR_DATA.novidades` (slugs dos produtos).
+Dados inválidos (categoria inexistente, campo faltando, variação incoerente) interrompem o
+build com uma mensagem explicando o problema.
 
-## O que é diferente do WordPress (por não haver servidor)
+## Publicação
 
-| Recurso | No original | Nesta versão |
-|---|---|---|
-| Carrinho | Sessão do WooCommerce | `localStorage` do navegador |
-| Frete | Correios/Jadlog em tempo real | Tabela estimada por região do CEP em `js/app.js` (`STORE.shipping`), com valores-base medidos no original; o endereço é buscado no ViaCEP |
-| Pagamento | Mercado Pago (cartão, Pix) | O pedido é montado e enviado para o WhatsApp da loja, onde o pagamento é combinado. Nenhum dado de cartão é coletado |
-| Cupons | WooCommerce | Qualquer código retorna "cupom não existe" (não há cupons cadastrados no original) |
-| Minha conta / avaliações | Banco de dados | Salvos só no navegador do visitante |
-| Formulário de contato | SureForms (e-mail) | Abre o WhatsApp com a mensagem pronta |
+Publique a pasta `dist/` em qualquer hospedagem estática. Variáveis opcionais no build:
 
-Para ter pagamento online de verdade, o próximo passo é integrar um checkout hospedado
-(link de pagamento do Mercado Pago, por exemplo) no envio do formulário em `js/pages.js` → `initCheckout`.
+| Variável    | Para quê                                                               |
+| ----------- | ---------------------------------------------------------------------- |
+| `SITE_URL`  | Domínio público; habilita URL canônica, imagens absolutas e sitemap    |
+| `BASE_PATH` | Subpasta, quando o site não fica na raiz (ex.: `/brasileirice-store/`) |
+
+## Limitações atuais (dependem do back-end)
+
+| Recurso               | Situação                                                      |
+| --------------------- | ------------------------------------------------------------- |
+| Carrinho              | Salvo no navegador (só referências; o preço vem do catálogo)  |
+| Frete                 | Tabela estimada por região do CEP; endereço via ViaCEP        |
+| Pagamento             | Pedido enviado ao WhatsApp da loja; nenhum cartão é coletado  |
+| Cupons                | Nenhum cadastrado: todo código é recusado                     |
+| Login e cadastro      | **Demonstração: qualquer senha é aceita.** Não é autenticação |
+| Pedidos e avaliações  | Salvos só no navegador do visitante                           |
+| Formulário de contato | Abre o WhatsApp com a mensagem pronta                         |
