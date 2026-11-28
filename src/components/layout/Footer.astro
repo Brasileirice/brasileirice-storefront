@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import logo from '@/assets/images/brand/logo.webp';
+import { Icon } from '@/components/ui/Icon';
+import { STORE } from '@/config/store';
+import { routes } from '@/lib/routes';
+import { whatsappUrl } from '@/lib/whatsapp';
+
+const policies = (await getCollection('policies')).sort((a, b) => a.data.order - b.data.order);
+const institutional = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Loja', href: routes.shop() },
+  { label: 'Sobre nós', href: routes.about() },
+  { label: 'Contato', href: routes.contact() },
+];
+---
+
+<footer class="site-footer" id="colophon">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href={routes.home()}>
+        <Image src={logo} alt={STORE.name} width={194} />
+      </a>
+      <div class="footer-social">
+        <a href={STORE.social.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+          <Icon name="instagram" />
+        </a>
+        <a href={STORE.social.facebook} target="_blank" rel="noopener" aria-label="Facebook">
+          <Icon name="facebook" />
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Institucional</h3>
+      <nav class="footer-menu" aria-label="Institucional">
+        {institutional.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+    </div>
+    <div class="footer-col">
+      <h3>Políticas</h3>
+      <nav class="footer-menu" aria-label="Políticas">
+        {policies.map(({ id, data }) => (
+          <a href={routes.policy(id)}>{data.title}</a>
+        ))}
+      </nav>
+    </div>
+    <div class="footer-col">
+      <h3>Atendimento</h3>
+      <ul class="footer-contact">
+        <li>
+          <a href={STORE.address.mapsUrl} target="_blank" rel="noopener">
+            <Icon name="mapMarker" />
+            <span>{STORE.address.short}</span>
+          </a>
+        </li>
+        <li>
+          <a href={whatsappUrl(STORE.whatsapp.number)} target="_blank" rel="noopener">
+            <Icon name="whatsapp" />
+            <span>{STORE.whatsapp.label}</span>
+          </a>
+        </li>
+        <li>
+          <Icon name="envelope" />
+          <span>{STORE.email}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div class="footer-bar">
+  <p>
+    Copyright © {new Date().getFullYear()} | {STORE.name}
+    {STORE.cnpj} | Todos os direitos reservados
+  </p>
+</div>

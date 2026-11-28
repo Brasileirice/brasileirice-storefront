@@ -1,0 +1,79 @@
+---
+import FloatingActions from '@/components/layout/FloatingActions.astro';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import { STORE } from '@/config/store';
+import logo from '@/assets/images/brand/logo.webp';
+import { withBase } from '@/lib/routes';
+import '@/styles/global.css';
+
+interface Props {
+  /** Nome da página; o título final recebe o nome da loja. */
+  title: string;
+  /** Usa o título exatamente como informado (home). */
+  plainTitle?: boolean;
+  description?: string;
+  /** Imagem de compartilhamento (caminho do site). */
+  image?: string;
+  /** Páginas pessoais não devem aparecer em buscadores. */
+  noindex?: boolean;
+  currentCategory?: string;
+}
+
+const {
+  title,
+  plainTitle = false,
+  description = STORE.description,
+  image = logo.src,
+  noindex = false,
+  currentCategory,
+} = Astro.props;
+
+const fullTitle = plainTitle ? title : `${title} - ${STORE.name}`;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={imageUrl} />
+    <link rel="icon" href={withBase('favicon.png')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;300&family=Bellota+Text:wght@300;400;700&family=Inter:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="screen-reader-text" href="#content">
+      Pular para o conteúdo
+    </a>
+    <Header currentCategory={currentCategory} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingActions pageName={title} />
+
+    <script>
+      import { observeReveal } from '@/lib/dom';
+
+      document.querySelectorAll('.reveal').forEach(observeReveal);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+---
+import { Icon } from '@/components/ui/Icon';
+import { STORE } from '@/config/store';
+import { whatsappUrl } from '@/lib/whatsapp';
+
+interface Props {
+  pageName: string;
+}
+
+const greeting = `Olá, *${STORE.name}*! Preciso de mais informações sobre ${Astro.props.pageName}`;
+---
+
+<div class="joinchat">
+  <div class="joinchat__box" role="dialog" aria-label="Conversar no WhatsApp">
+    <div class="joinchat__head">
+      <span>{STORE.name}</span>
+      <button type="button" data-join-close aria-label="Fechar">
+        <Icon name="close" />
+      </button>
+    </div>
+    <div class="joinchat__body">
+      <div class="joinchat__msg">
+        Olá! 👋
+        <br />
+        Como podemos te ajudar?
+      </div>
+    </div>
+    <div class="joinchat__send">
+      <a
+        href={whatsappUrl(STORE.whatsapp.number, greeting)}
+        data-phone={STORE.whatsapp.number}
+        data-message={greeting}
+        target="_blank"
+        rel="noopener"
+      >
+        Abrir conversa
+      </a>
+    </div>
+  </div>
+  <span class="joinchat__tooltip">Precisa de ajuda?</span>
+  <button class="joinchat__button" type="button" aria-label="Fale conosco no WhatsApp">
+    <Icon name="whatsapp" />
+  </button>
+</div>
+
+<script>
+  import { whatsappUrl } from '@/lib/whatsapp';
+
+  const widget = document.querySelector('.joinchat');
+  if (widget) {
+    /* Aparece depois de 3 segundos, como no site original. */
+    setTimeout(() => widget.classList.add('is-visible'), 3000);
+    widget
+      .querySelector('.joinchat__button')
+      ?.addEventListener('click', () => widget.classList.toggle('is-chatting'));
+    const close = () => widget.classList.remove('is-chatting');
+    widget.querySelector('[data-join-close]')?.addEventListener('click', close);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+
+    /* Inclui o endereço da página na mensagem. */
+    const link = widget.querySelector<HTMLAnchorElement>('a[data-phone]');
+    const { phone, message } = link?.dataset ?? {};
+    if (link && phone) link.href = whatsappUrl(phone, `${message} ${location.href}`);
+  }
+</script>

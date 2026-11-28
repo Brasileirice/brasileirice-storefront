@@ -1,0 +1,16 @@
+---
+import { Icon } from '@/components/ui/Icon';
+---
+
+<button class="scroll-top" type="button" aria-label="Voltar ao topo">
+  <Icon name="arrowUp" />
+</button>
+
+<script>
+  const button = document.querySelector('.scroll-top');
+  const update = () => button?.classList.toggle('is-visible', window.scrollY > 300);
+
+  window.addEventListener('scroll', update, { passive: true });
+  button?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  update();
+</script>

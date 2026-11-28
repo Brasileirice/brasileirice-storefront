@@ -1,0 +1,27 @@
+---
+import { CartDrawer } from '@/components/cart/CartDrawer';
+import { FloatingCartButton } from '@/components/cart/FloatingCartButton';
+import { Icon } from '@/components/ui/Icon';
+import ScrollTop from './ScrollTop.astro';
+import WhatsAppWidget from './WhatsAppWidget.astro';
+
+interface Props {
+  pageName: string;
+}
+---
+
+<CartDrawer client:only="preact" />
+<FloatingCartButton client:only="preact">
+  <button
+    class="fab-cart"
+    type="button"
+    slot="fallback"
+    data-open-drawer
+    aria-label="Abrir carrinho"
+  >
+    <span class="fab-cart__count">0</span>
+    <Icon name="cart" />
+  </button>
+</FloatingCartButton>
+<WhatsAppWidget pageName={Astro.props.pageName} />
+<ScrollTop />

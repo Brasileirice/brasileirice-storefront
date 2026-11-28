@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/brand/logo.webp';
+import { CartCount } from '@/components/cart/CartCount';
+import { SearchBox } from '@/components/search/SearchBox';
+import { Icon } from '@/components/ui/Icon';
+import { STORE } from '@/config/store';
+import { routes } from '@/lib/routes';
+import { getCatalog } from '@/server/catalog';
+import HeaderActions from './HeaderActions.astro';
+
+interface Props {
+  currentCategory?: string;
+}
+
+const { currentCategory } = Astro.props;
+const menu = (await getCatalog()).categories.filter((category) => category.showInMenu);
+---
+
+<div class="topbar">
+  <p>{STORE.announcement}</p>
+</div>
+<header class="site-header" id="masthead">
+  <div class="header-desktop">
+    <div class="header-main">
+      <a class="header-logo" href={routes.home()}>
+        <Image src={logo} alt={STORE.name} width={270} loading="eager" />
+      </a>
+      <SearchBox id="search-desktop" client:idle />
+      <HeaderActions>
+        <CartCount client:only="preact">
+          <span slot="fallback">0</span>
+        </CartCount>
+      </HeaderActions>
+    </div>
+    <div class="header-divider"></div>
+    <nav class="main-nav" aria-label="Categorias">
+      <ul>
+        {menu.map((category) => (
+          <li>
+            <a
+              href={routes.category(category.slug)}
+              class:list={{ 'is-current': category.slug === currentCategory }}
+            >
+              {category.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="header-mobile">
+    <div class="header-mobile__row">
+      <div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Menu"
+        >
+          <span class="menu-toggle__open">
+            <Icon name="menu" />
+          </span>
+          <span class="menu-toggle__close" hidden>
+            <Icon name="close" />
+          </span>
+        </button>
+      </div>
+      <a class="header-logo" href={routes.home()}>
+        <Image src={logo} alt={STORE.name} width={312} loading="eager" />
+      </a>
+      <HeaderActions>
+        <CartCount client:only="preact">
+          <span slot="fallback">0</span>
+        </CartCount>
+      </HeaderActions>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Categorias">
+      <ul>
+        {menu.map((category) => (
+          <li>
+            <a
+              href={routes.category(category.slug)}
+              class:list={{ 'is-current': category.slug === currentCategory }}
+            >
+              {category.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <SearchBox id="search-mobile" client:idle />
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.querySelector('#mobile-menu');
+
+  toggle?.addEventListener('click', () => {
+    const open = !menu?.classList.contains('is-open');
+    menu?.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector<HTMLElement>('.menu-toggle__open')!.hidden = open;
+    toggle.querySelector<HTMLElement>('.menu-toggle__close')!.hidden = !open;
+  });
+</script>
