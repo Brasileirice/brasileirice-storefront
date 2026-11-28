@@ -895,3 +895,81 @@ body.drawer-open .drawer { transform: none; }
   * { animation: none !important; transition: none !important; }
 }
 
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media (max-width: 1240px) {
+  .product-layout { grid-template-columns: 1fr 1fr; }
+  .checkout-grid { grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; padding: 0 20px; }
+}
+
+@media (max-width: 1024px) {
+  .header-desktop, .main-nav, .header-divider { display: none; }
+  .site-header { padding-top: 10px; }
+  .header-mobile { display: block; }
+  .header-mobile__row {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 28px;
+  }
+  .header-mobile__row .header-logo img { width: 156px; }
+  .header-mobile__row .header-actions { gap: 20px; }
+  .header-mobile__row .account-icon { font-size: 18px; color: #69727d; }
+  .header-mobile .search { padding: 18px 39px 20px; }
+  .header-mobile .search input[type="search"] { font-size: 14px; }
+  .search-suggestions { right: 0; }
+  .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .two-col { gap: 48px; }
+  .icon-boxes { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 921px) {
+  h1, .page-banner h1 { font-size: 68.4px; line-height: 1.2; }
+  h2 { font-size: 34px; }
+  .page-banner { padding: 70px 24px; }
+  .hero { min-height: 380px; }
+  .product-layout, .checkout-grid, .cart-bottom, .contact-grid, .account-grid, .account-dashboard { grid-template-columns: 1fr; }
+  .two-col, .about-intro .two-col, .about-summer .two-col { grid-template-columns: 1fr; }
+  .feature-acessorios { min-height: 0; padding: 60px 24px; }
+  .feature-acessorios .container, .feature-resort .container, .cta .container { justify-content: center; }
+  .shop-table thead { display: none; }
+  .shop-table tr { display: block; border-top: 1px solid var(--line); }
+  .shop-table td { display: flex; justify-content: space-between; align-items: center; border-top: 0; text-align: right; }
+  .shop-table td::before { content: attr(data-title); font-weight: 700; text-align: left; }
+  .shop-table td.product-remove, .shop-table td.product-thumbnail { justify-content: center; width: auto; }
+  .shop-table td.product-remove::before, .shop-table td.product-thumbnail::before { content: none; }
+  .shop-table tbody tr:first-child { border-top: 0; }
+  .cart-actions td { display: block; }
+  .cart-actions .coupon { float: none; margin-bottom: 10px; }
+  .cart-actions input { flex: 1; width: auto; }
+}
+
+@media (max-width: 767px) {
+  .container { padding: 0 20px; }
+  .topbar p { font-size: 14px; }
+  .products, .products--three, .panel .products { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 40px; }
+  .shop { padding-top: 40px; padding-bottom: 50px; }
+  .shop-toolbar { flex-direction: column; align-items: stretch; }
+  .orderby { width: 100%; }
+  .swatch { padding: 4px 8px; min-width: 26px; }
+  .slider__arrow { font-size: 18px; width: 28px; }
+  .section-novidades { padding-top: 40px; padding-bottom: 60px; }
+  .feature-resort { margin-top: 50px; padding: 70px 24px; }
+  .about-intro, .about-quality, .about-summer, .contact-intro { padding-top: 60px; padding-bottom: 60px; }
+  .about-experience, .cta { padding: 80px 24px; }
+  .contact-intro > .container > h6 { margin-bottom: 40px; }
+  .info-grid { grid-template-columns: 1fr; }
+  .icon-boxes { grid-template-columns: 1fr; padding-top: 60px; padding-bottom: 60px; }
+  .map iframe { height: 380px; }
+  .fields { grid-template-columns: 1fr; gap: 12px; }
+  .field--half { grid-column: 1 / -1; }
+  .checkout-grid h3 { font-size: 32px; line-height: 1.2; }
+  .order-review h3 { padding: 30px 18px 18px; }
+  .order-review__box { padding: 0 18px 18px; }
+  .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; }
+  .footer-menu a { padding: 8px 0; }
+  .footer-contact li { justify-content: center; }
+  .drawer { width: 100%; }
+  .fab-cart { right: 14px; }
+  .joinchat { right: 14px; }
+  .scroll-top { right: 24px; }
+}
