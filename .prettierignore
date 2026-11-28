@@ -1,0 +1,7 @@
+dist/
+.astro/
+node_modules/
+package-lock.json
+.claude/
+# Textos legais: a formatação é editorial.
+src/content/policies/
