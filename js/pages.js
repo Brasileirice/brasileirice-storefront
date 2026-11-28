@@ -657,8 +657,28 @@
     $$('[data-logout]', root).forEach((b) => b.addEventListener('click', () => { localStorage.removeItem('br_user'); location.href = 'minha-conta.html'; }));
   }
 
+  /* ---------------- CONTATO ---------------- */
+  function initContact() {
+    const form = $('#contact-form');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      $$('[required]', form).forEach((el) => {
+        const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
+        el.closest('.form-field').classList.toggle('has-error', bad);
+        if (bad) ok = false;
+      });
+      if (!ok) return;
+      const msg = `Olá, *Brasileirice*! Meu nome é ${form.nome.value.trim()} (${form.email.value.trim()}).\n\n${form.mensagem.value.trim()}`;
+      window.open(`https://api.whatsapp.com/send?phone=${STORE.whatsapp}&text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      form.reset();
+      $('.form-success').classList.add('is-visible');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    ({ home: initHome, shop: initShop, product: initProduct, cart: initCart, checkout: initCheckout, account: initAccount }[page] || (() => {}))();
+    ({ home: initHome, shop: initShop, product: initProduct, cart: initCart, checkout: initCheckout, account: initAccount, contact: initContact }[page] || (() => {}))();
     Layout.observeReveal(document);
   });
 })();
