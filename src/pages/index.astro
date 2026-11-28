@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import resortBackground from '@/assets/images/home/destaque-resort-fundo.png';
+import accessoriesBackground from '@/assets/images/home/destaque-acessorios-fundo.jpeg';
+import accessories from '@/assets/images/home/destaque-acessorios.jpg';
+import HeroSlider from '@/components/home/HeroSlider.astro';
+import { ProductGrid } from '@/components/product/ProductGrid';
+import { HERO_SLIDES, NEW_ARRIVALS } from '@/config/home';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { routes } from '@/lib/routes';
+import { getProductsBySlug } from '@/server/catalog';
+import { backgroundImage } from '@/server/images';
+import { toSummary } from '@/server/summaries';
+
+const newArrivals = (await getProductsBySlug(NEW_ARRIVALS)).map(toSummary);
+---
+
+<BaseLayout title="Moda Praia Brasileira | Biquínis, Maiôs e Looks de Praia" plainTitle>
+  <h1 class="screen-reader-text">Brasileirice — moda praia brasileira</h1>
+  <HeroSlider slides={HERO_SLIDES} />
+
+  <section class="section-novidades">
+    <div class="container">
+      <h2 class="reveal">Novidades</h2>
+      <ProductGrid products={newArrivals} client:load />
+    </div>
+  </section>
+
+  <section class="feature-acessorios" style={await backgroundImage(accessoriesBackground)}>
+    <div class="container">
+      <div class="image-box reveal">
+        <Image src={accessories} alt="Acessórios Brasileirice" />
+        <p>Acessórios</p>
+        <a class="btn btn--light" href={routes.about()}>
+          Ver coleção
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-resort" style={await backgroundImage(resortBackground)}>
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2>Resortwear e Saídas</h2>
+        <p>Complete seu look praia e conheça Brasileirice Resort</p>
+        <a class="btn btn--light" href={routes.shop()}>
+          Ver agora
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
