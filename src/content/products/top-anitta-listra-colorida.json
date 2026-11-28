@@ -1,0 +1,128 @@
+{
+  "id": 177,
+  "name": "TOP ANITTA LISTRA COLORIDA",
+  "sku": "",
+  "price": 149,
+  "releaseOrder": 177,
+  "categories": ["tops"],
+  "images": [
+    {
+      "src": "../../assets/images/products/top-anitta-listra-colorida-1.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/top-anitta-listra-colorida-2.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/top-anitta-listra-colorida-3.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>cortininha fixo com bojos removíveis, fecho dourado e duas opções de amarração.</p>",
+  "descriptionHtml": "<p>cortininha fixo com bojos removíveis, fecho dourado e duas opções de amarração.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        },
+        {
+          "slug": "50",
+          "name": "50"
+        },
+        {
+          "slug": "52",
+          "name": "52"
+        },
+        {
+          "slug": "54",
+          "name": "54"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 3711,
+      "attributes": {
+        "Tamanho": "50"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3712,
+      "attributes": {
+        "Tamanho": "52"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3713,
+      "attributes": {
+        "Tamanho": "54"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3714,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3715,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3716,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3717,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "1000 g",
+    "Dimensões": "10 × 10 × 10 cm"
+  }
+}

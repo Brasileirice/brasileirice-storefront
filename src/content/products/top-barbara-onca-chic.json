@@ -1,0 +1,128 @@
+{
+  "id": 159,
+  "name": "TOP BARBARA ONÇA CHIC",
+  "sku": "",
+  "price": 165,
+  "releaseOrder": 159,
+  "categories": ["tops"],
+  "images": [
+    {
+      "src": "../../assets/images/products/top-barbara-onca-chic.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/top-barbara-onca-chic-1.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/top-barbara-onca-chic-2.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>top meia taça com bojo fixo e amarração no pescoço.</p>",
+  "descriptionHtml": "<p>top meia taça com bojo fixo e amarração no pescoço.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        },
+        {
+          "slug": "50",
+          "name": "50"
+        },
+        {
+          "slug": "52",
+          "name": "52"
+        },
+        {
+          "slug": "54",
+          "name": "54"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 3704,
+      "attributes": {
+        "Tamanho": "50"
+      },
+      "price": 165,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3705,
+      "attributes": {
+        "Tamanho": "52"
+      },
+      "price": 165,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3706,
+      "attributes": {
+        "Tamanho": "54"
+      },
+      "price": 165,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3707,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 165,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3708,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 165,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3709,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 165,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3710,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 165,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "1000 g",
+    "Dimensões": "10 × 10 × 10 cm"
+  }
+}

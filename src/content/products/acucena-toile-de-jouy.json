@@ -1,0 +1,128 @@
+{
+  "id": 187,
+  "name": "Açucena Toile de jouy",
+  "sku": "",
+  "price": 149,
+  "releaseOrder": 187,
+  "categories": ["tops"],
+  "images": [
+    {
+      "src": "../../assets/images/products/acucena-toile-de-jouy.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/acucena-toile-de-jouy-1.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/acucena-toile-de-jouy-2.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>– Top cortininha com argolinha e plaquinha dourada inoxidável</p> <p>– Duas opções de amarração, costas e pescoço</p> <p>– Bojo removível</p>",
+  "descriptionHtml": "<p>– Top cortininha com argolinha e plaquinha dourada inoxidável</p> <p>– Duas opções de amarração, costas e pescoço</p> <p>– Bojo removível</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        },
+        {
+          "slug": "50",
+          "name": "50"
+        },
+        {
+          "slug": "52",
+          "name": "52"
+        },
+        {
+          "slug": "54",
+          "name": "54"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 3728,
+      "attributes": {
+        "Tamanho": "50"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3729,
+      "attributes": {
+        "Tamanho": "52"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3730,
+      "attributes": {
+        "Tamanho": "54"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3731,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3725,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3726,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3727,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 149,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "1000 g",
+    "Dimensões": "10 × 10 × 10 cm"
+  }
+}

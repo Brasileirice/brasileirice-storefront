@@ -1,0 +1,128 @@
+{
+  "id": 184,
+  "name": "TOP ANA PAULA COM CROCHE",
+  "sku": "",
+  "price": 229,
+  "releaseOrder": 184,
+  "categories": ["tops"],
+  "images": [
+    {
+      "src": "../../assets/images/products/top-ana-paula-com-croche.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/top-ana-paula-com-croche-1.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/top-ana-paula-com-croche-2.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Top faixa com crochê off, alças removíveis e fecho dourado inoxidável.</p>",
+  "descriptionHtml": "<p>Top faixa com crochê off, alças removíveis e fecho dourado inoxidável.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        },
+        {
+          "slug": "50",
+          "name": "50"
+        },
+        {
+          "slug": "52",
+          "name": "52"
+        },
+        {
+          "slug": "54",
+          "name": "54"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 3718,
+      "attributes": {
+        "Tamanho": "50"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3719,
+      "attributes": {
+        "Tamanho": "52"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3720,
+      "attributes": {
+        "Tamanho": "54"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3721,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3722,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3723,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3724,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "1000 g",
+    "Dimensões": "10 × 10 × 10 cm"
+  }
+}

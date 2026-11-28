@@ -1,0 +1,89 @@
+{
+  "id": 195,
+  "name": "Suzana Toile de Jouy",
+  "sku": "",
+  "price": 145,
+  "releaseOrder": 195,
+  "categories": ["calcinhas"],
+  "images": [
+    {
+      "src": "../../assets/images/products/suzana-toile-de-jouy.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/suzana-toile-de-jouy-1.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/suzana-toile-de-jouy-2.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Calcinha de lateral fina com elástico e bumbum duplo</p>",
+  "descriptionHtml": "<p>Calcinha de lateral fina com elástico e bumbum duplo</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 3736,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 145,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3737,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 145,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3738,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 145,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 3739,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 145,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "1000 g",
+    "Dimensões": "10 × 10 × 10 cm"
+  }
+}

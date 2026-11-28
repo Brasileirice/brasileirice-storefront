@@ -1,0 +1,50 @@
+[
+  {
+    "id": "tops",
+    "name": "Tops",
+    "order": 1,
+    "showInMenu": true
+  },
+  {
+    "id": "calcinhas",
+    "name": "Calcinhas",
+    "order": 2,
+    "showInMenu": true
+  },
+  {
+    "id": "maios",
+    "name": "Maiôs",
+    "order": 3,
+    "showInMenu": true
+  },
+  {
+    "id": "infantil",
+    "name": "Infantil",
+    "order": 4,
+    "showInMenu": true
+  },
+  {
+    "id": "familia",
+    "name": "Família",
+    "order": 5,
+    "showInMenu": true
+  },
+  {
+    "id": "plus-size",
+    "name": "Plus Size",
+    "order": 6,
+    "showInMenu": true
+  },
+  {
+    "id": "masculino",
+    "name": "Masculino",
+    "order": 7,
+    "showInMenu": true
+  },
+  {
+    "id": "saida-praia",
+    "name": "Saida praia",
+    "order": 8,
+    "showInMenu": false
+  }
+]

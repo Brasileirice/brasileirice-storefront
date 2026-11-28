@@ -1,0 +1,160 @@
+{
+  "id": 4077,
+  "name": "Saida de praia",
+  "sku": "",
+  "price": 150,
+  "releaseOrder": 4077,
+  "categories": ["saida-praia"],
+  "images": [
+    {
+      "src": "../../assets/images/products/maio-nancy-verde-croco.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/maio-nancy-verde-croco-3.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/maio-nancy-verde-croco-2.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/maio-nancy-verde-croco-1.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "",
+  "descriptionHtml": "<p>Saida de praia, florida cor azul. Tipo estampas de fada</p>",
+  "attributes": [
+    {
+      "name": "Cor",
+      "terms": [
+        {
+          "slug": "azul",
+          "name": "Azul"
+        },
+        {
+          "slug": "amarelo",
+          "name": "amarelo"
+        },
+        {
+          "slug": "vermelho",
+          "name": "vermelho"
+        }
+      ]
+    },
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 4078,
+      "attributes": {
+        "Cor": "azul",
+        "Tamanho": "p"
+      },
+      "price": 150,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4079,
+      "attributes": {
+        "Cor": "azul",
+        "Tamanho": "m"
+      },
+      "price": 0,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4080,
+      "attributes": {
+        "Cor": "azul",
+        "Tamanho": "g"
+      },
+      "price": 0,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4081,
+      "attributes": {
+        "Cor": "amarelo",
+        "Tamanho": "p"
+      },
+      "price": 0,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4082,
+      "attributes": {
+        "Cor": "amarelo",
+        "Tamanho": "m"
+      },
+      "price": 0,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4083,
+      "attributes": {
+        "Cor": "amarelo",
+        "Tamanho": "g"
+      },
+      "price": 0,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4084,
+      "attributes": {
+        "Cor": "vermelho",
+        "Tamanho": "p"
+      },
+      "price": 0,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4085,
+      "attributes": {
+        "Cor": "vermelho",
+        "Tamanho": "m"
+      },
+      "price": 0,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4086,
+      "attributes": {
+        "Cor": "vermelho",
+        "Tamanho": "g"
+      },
+      "price": 0,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "Não aplicável",
+    "Dimensões": "Não aplicável"
+  }
+}
