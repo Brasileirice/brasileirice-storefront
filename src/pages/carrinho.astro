@@ -1,0 +1,15 @@
+---
+import { CartPage } from '@/components/cart/CartPage';
+import { Notice } from '@/components/ui/Notice';
+import { PageTitle } from '@/components/ui/PageTitle';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Carrinho" noindex>
+  <PageTitle title="Carrinho" />
+  <div class="container cart-page">
+    <CartPage client:only="preact">
+      <Notice slot="fallback">Carregando…</Notice>
+    </CartPage>
+  </div>
+</BaseLayout>
