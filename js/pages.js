@@ -302,8 +302,110 @@
     else relEl.remove();
   }
 
+  /* ---------------- Frete (carrinho / checkout) ---------------- */
+  function shippingBlock(name = 'shipping_method') {
+    const s = Shipping.state();
+    const q = Shipping.quote(s.cep);
+    const selected = Shipping.selected();
+    if (!q.length) {
+      return `<p style="margin:0 0 6px">Informe seu CEP para calcular o frete.</p>
+        <button type="button" class="link-btn" data-calc-toggle>Calcular frete</button>
+        <form class="shipping-calc is-open" data-calc><input type="text" inputmode="numeric" placeholder="CEP" value="${esc(Shipping.formatCep(s.cep))}" aria-label="CEP"><button type="submit">Atualizar</button></form>`;
+    }
+    return `<ul class="shipping-methods">${q.map((m) => `<li><input type="radio" name="${name}" id="${name}-${m.id}" value="${m.id}" ${selected && selected.id === m.id ? 'checked' : ''}><label for="${name}-${m.id}">${m.name} (Entrega em ${m.days} dias úteis): ${moneyHTML(m.cost)}</label></li>`).join('')}</ul>
+      <p class="shipping-destination">Entrega para <strong>${esc(s.address ? s.address + ', ' : '')}${esc(Shipping.formatCep(s.cep))}</strong>.</p>
+      <button type="button" class="link-btn" data-calc-toggle>Mudar endereço</button>
+      <form class="shipping-calc" data-calc><input type="text" inputmode="numeric" placeholder="CEP" value="${esc(Shipping.formatCep(s.cep))}" aria-label="CEP"><button type="submit">Atualizar</button></form>`;
+  }
+  function bindShipping(root) {
+    $$('input[type="radio"]', root).forEach((r) => r.addEventListener('change', () => Shipping.save({ method: r.value })));
+    const t = $('[data-calc-toggle]', root), f = $('[data-calc]', root);
+    if (t) t.addEventListener('click', () => { f.classList.toggle('is-open'); $('input', f).focus(); });
+    if (f) {
+      const inp = $('input', f);
+      inp.addEventListener('input', () => { inp.value = Shipping.formatCep(inp.value); });
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cep = Shipping.cleanCep(inp.value);
+        if (cep.length !== 8) { inp.style.borderColor = '#e2401c'; inp.focus(); return; }
+        $('button', f).textContent = '...';
+        const a = await Shipping.lookup(cep);
+        Shipping.save({ cep, address: a ? [a.logradouro, a.localidade, a.uf].filter(Boolean).join(', ') : '' });
+      });
+    }
+  }
+
+  /* ---------------- CARRINHO ---------------- */
+  function initCart() {
+    const root = $('#cart-root');
+    const render = () => {
+      const items = Cart.items();
+      if (!items.length) {
+        root.innerHTML = `<div class="notice">Seu carrinho está vazio.</div><div class="cart-empty"><a class="btn" href="loja.html">Retornar para a loja</a></div>`;
+        return;
+      }
+      const cross = DATA.products.filter((p) => !items.some((i) => i.slug === p.slug) && isPurchasable(p)).slice(0, 2);
+      const sh = Shipping.selected();
+      root.innerHTML = `
+        <form id="cart-form">
+          <table class="shop-table">
+            <thead><tr><th class="product-remove"><span class="screen-reader-text">Remover item</span></th><th class="product-thumbnail"><span class="screen-reader-text">Imagem</span></th><th>Produto</th><th>Preço</th><th>Quantidade</th><th>Subtotal</th></tr></thead>
+            <tbody>
+            ${items.map((i) => `<tr data-key="${esc(i.key)}">
+              <td class="product-remove"><button type="button" class="remove" data-remove aria-label="Remover ${esc(i.name)}">×</button></td>
+              <td class="product-thumbnail"><a href="${Cart.itemUrl(i)}"><img src="${i.img}" alt=""></a></td>
+              <td class="product-name" data-title="Produto"><a href="${Cart.itemUrl(i)}">${esc(Cart.itemName(i))}</a></td>
+              <td data-title="Preço">${moneyHTML(i.price)}</td>
+              <td data-title="Quantidade"><div class="qty"><button type="button" data-dec aria-label="Diminuir">-</button><input type="number" min="0" max="${i.max || 99}" value="${i.qty}" aria-label="Quantidade"><button type="button" data-inc aria-label="Aumentar">+</button></div></td>
+              <td data-title="Subtotal">${moneyHTML(i.price * i.qty)}</td>
+            </tr>`).join('')}
+            <tr class="cart-actions"><td colspan="6">
+              <div class="coupon"><input type="text" id="coupon_code" placeholder="Código do cupom" aria-label="Código do cupom"><button type="button" class="btn" data-coupon>Aplicar cupom</button></div>
+              <button type="button" class="btn" data-update>Atualizar carrinho</button>
+            </td></tr>
+            </tbody>
+          </table>
+        </form>
+        <div class="cart-bottom">
+          <div class="panel">${cross.length ? `<h2>Você pode se interessar por…</h2><ul class="products">${cross.map(productCard).join('')}</ul>` : '<h2>Continue comprando</h2><p><a class="btn" href="loja.html">Ver a loja</a></p>'}</div>
+          <div class="panel">
+            <h2>Total no carrinho</h2>
+            <table class="totals-table">
+              <tr><th>Subtotal</th><td>${moneyHTML(Cart.subtotal())}</td></tr>
+              <tr><th>Envio</th><td id="cart-shipping">${shippingBlock()}</td></tr>
+              <tr><th>Total</th><td><strong>${moneyHTML(Cart.total())}</strong>${sh ? '' : ' <small>(sem frete)</small>'}</td></tr>
+            </table>
+            <a class="checkout-btn" href="checkout.html">Continuar para Finalização</a>
+          </div>
+        </div>`;
+      $$('tr[data-key]', root).forEach((row) => {
+        const key = row.dataset.key, input = $('input', row);
+        $('[data-remove]', row).addEventListener('click', () => Cart.remove(key));
+        $('[data-inc]', row).addEventListener('click', () => { input.value = Math.min(+input.max, +input.value + 1); });
+        $('[data-dec]', row).addEventListener('click', () => { input.value = Math.max(0, +input.value - 1); });
+      });
+      $('[data-update]', root).addEventListener('click', () => {
+        $$('tr[data-key]', root).forEach((row) => Cart.setQty(row.dataset.key, +$('input', row).value));
+        flash('Carrinho atualizado.', 'success');
+      });
+      $('[data-coupon]', root).addEventListener('click', () => {
+        const c = $('#coupon_code').value.trim();
+        flash(c ? `O cupom "${esc(c)}" não existe!` : 'Insira um código de cupom.', 'error');
+      });
+      bindShipping($('#cart-shipping'));
+      bindProductCards(root);
+    };
+    const flash = (msg, type) => {
+      const n = document.createElement('div'); n.className = `notice notice--${type}`; n.innerHTML = msg; n.setAttribute('role', 'alert');
+      root.prepend(n); setTimeout(() => n.remove(), 5000);
+    };
+    render();
+    document.addEventListener('br:cart', render);
+    document.addEventListener('br:shipping', render);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    ({ home: initHome, shop: initShop, product: initProduct }[page] || (() => {}))();
+    ({ home: initHome, shop: initShop, product: initProduct, cart: initCart }[page] || (() => {}))();
     Layout.observeReveal(document);
   });
 })();

@@ -668,6 +668,72 @@ body.drawer-open .drawer { transform: none; }
 .feature-resort .cta-box { text-align: center; }
 
 /* =========================================================
+   CARRINHO (página)
+   ========================================================= */
+.cart-page, .checkout-page, .account-page { padding-top: 22px; padding-bottom: 90px; }
+.notice {
+  padding: 14px 28px 14px 49px; position: relative; margin-bottom: 26px;
+  background: #f7f6f7; border-top: 3px solid var(--ink); color: #515151; font-weight: 500;
+}
+.notice::before {
+  content: ""; position: absolute; left: 20px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%);
+  border-radius: 50%; border: 2px solid var(--ink);
+}
+.notice--success { border-top-color: #8fae1b; }
+.notice--success::before { border-color: #8fae1b; }
+.notice--error { border-top-color: #b81c23; }
+.notice--error::before { border-color: #b81c23; }
+.notice a { color: var(--ink); font-weight: 600; }
+.notice a:hover { color: var(--gold); }
+
+.shop-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); text-align: left; }
+.shop-table thead { background: #fbfbfb; }
+.shop-table th { font-weight: 700; padding: 9.8px 14px; color: var(--text); }
+.shop-table td { padding: 9.8px 14px; border-top: 1px solid var(--line); vertical-align: middle; }
+.shop-table .product-remove { width: 67px; text-align: center; }
+.shop-table .product-thumbnail { width: 137px; }
+.shop-table .product-thumbnail img { width: 70px; aspect-ratio: 300/420; object-fit: cover; object-position: top; }
+.shop-table .product-name a { color: var(--ink); font-weight: 500; }
+.shop-table .product-name a:hover { color: var(--gold); }
+.remove {
+  width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1; color: #ccc; border: 0; background: none; font-weight: 400;
+}
+.remove:hover { color: #fff; background: #e2401c; }
+.shop-table .qty button { border-color: var(--line); }
+.cart-actions td { text-align: right; }
+.cart-actions .coupon { float: left; display: flex; gap: 9px; }
+.cart-actions input {
+  width: 221px; height: 51px; border: 1px solid var(--line); padding: 8px 12px; font-size: 16px; font-weight: 400; color: #475569;
+}
+.cart-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 29px; align-items: start; }
+.panel { border: 1px solid var(--line); padding: 0 20px 20px; }
+.panel > h2 { background: #fbfbfb; margin: 0 -20px 20px; padding: 29.4px 42px; }
+.panel .products { grid-template-columns: repeat(2, 1fr); }
+.totals-table { width: 100%; border-collapse: collapse; }
+.totals-table th { width: 40%; text-align: left; font-weight: 500; padding: 9.8px 14px; vertical-align: top; color: var(--text); line-height: 21px; }
+.totals-table td { padding: 9.8px 14px; line-height: 21px; }
+.totals-table tr + tr th, .totals-table tr + tr td { border-top: 1px solid var(--line); }
+.shipping-methods li { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 10px; }
+.shipping-methods label { color: #000; font-weight: 500; line-height: 20px; cursor: pointer; }
+.shipping-methods input { accent-color: var(--ink); margin-top: 4px; }
+.shipping-destination { margin: 6px 0 10px; }
+.shipping-calc { display: none; gap: 8px; margin-top: 10px; }
+.shipping-calc.is-open { display: flex; }
+.shipping-calc input { flex: 1; height: 40px; border: 1px solid var(--line); padding: 0 10px; font-weight: 500; min-width: 0; }
+.shipping-calc button { border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 0 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+.link-btn { border: 0; background: none; padding: 0; color: var(--ink); font-weight: 600; text-decoration: none; }
+.link-btn:hover { color: var(--gold); }
+.checkout-btn {
+  display: block; width: 100%; text-align: center; margin-top: 20px;
+  padding: 15.4px; font-size: 15.4px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; line-height: 27.72px;
+  border: 1px solid var(--ink); color: var(--ink); background: transparent;
+}
+.checkout-btn:hover { background: var(--ink); color: #fff; }
+.cart-empty { text-align: center; padding: 40px 0; }
+.cart-empty .btn { margin-top: 10px; }
+
+/* =========================================================
    ANIMAÇÕES DE ENTRADA
    ========================================================= */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
