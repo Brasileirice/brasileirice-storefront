@@ -677,8 +677,17 @@
     });
   }
 
+  /* ---------------- POLÍTICAS ---------------- */
+  function initPolicy() {
+    const slug = document.body.dataset.policy;
+    const pg = DATA.pages[slug];
+    if (!pg) return;
+    $('#policy-title').textContent = pg.title === 'Entrega' ? 'Entrega e Frete' : pg.title;
+    $('#policy-content').innerHTML = pg.html;
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    ({ home: initHome, shop: initShop, product: initProduct, cart: initCart, checkout: initCheckout, account: initAccount, contact: initContact }[page] || (() => {}))();
+    ({ home: initHome, shop: initShop, product: initProduct, cart: initCart, checkout: initCheckout, account: initAccount, contact: initContact, policy: initPolicy }[page] || (() => {}))();
     Layout.observeReveal(document);
   });
 })();

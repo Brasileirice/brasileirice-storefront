@@ -732,6 +732,12 @@ body.drawer-open .drawer { transform: none; }
 .icon-box h3 { font-size: 31px; line-height: 43.4px; margin: 0 0 10px; }
 .icon-box p { margin: 0; }
 
+/* Páginas de política */
+.policy { padding-top: 50px; padding-bottom: 80px; }
+.policy h2 { margin-bottom: 52px; }
+.policy p { margin-bottom: 1.6em; }
+.policy strong { font-weight: 700; display: inline-block; margin-top: 2em; }
+
 /* =========================================================
    CARRINHO (página)
    ========================================================= */
