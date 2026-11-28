@@ -1,0 +1,107 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { ProductGallery } from '@/components/product/ProductGallery';
+import { ProductGrid } from '@/components/product/ProductGrid';
+import { ProductPurchase } from '@/components/product/ProductPurchase';
+import { ProductTabs } from '@/components/product/ProductTabs';
+import { PageTitle } from '@/components/ui/PageTitle';
+import { Price } from '@/components/ui/Price';
+import { STORE } from '@/config/store';
+import { isPurchasable } from '@/domain/catalog/variations';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { routes } from '@/lib/routes';
+import { stripHtml } from '@/lib/text';
+import { getCatalog } from '@/server/catalog';
+import { toSummary } from '@/server/summaries';
+
+export const getStaticPaths = (async () => {
+  const { products } = await getCatalog();
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: {
+      product,
+      related: products
+        .filter(
+          (other) =>
+            other.slug !== product.slug &&
+            other.categories.some((c) => product.categories.includes(c)),
+        )
+        .slice(0, 4),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { product, related } = Astro.props as Props;
+const { id, slug, name, price, attributes, variations, images } = product;
+const summary = stripHtml(product.shortDescriptionHtml);
+
+const rows: Array<[string, string]> = [
+  ...Object.entries(product.details),
+  ...attributes.map(
+    (a) => [a.name, a.terms.map((t) => t.name).join(', ')] satisfies [string, string],
+  ),
+];
+
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+/* Dados estruturados para buscadores. "<" é escapado para não fechar o script. */
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name,
+  sku: product.sku || undefined,
+  description: stripHtml(product.descriptionHtml) || STORE.description,
+  image: images.map((image) => absolute(image.full)),
+  brand: { '@type': 'Brand', name: STORE.name },
+  offers:
+    price > 0
+      ? {
+          '@type': 'Offer',
+          price: price.toFixed(2),
+          priceCurrency: 'BRL',
+          availability: `https://schema.org/${isPurchasable(product) ? 'InStock' : 'OutOfStock'}`,
+          url: absolute(routes.product(slug)),
+        }
+      : undefined,
+}).replaceAll('<', '\\u003c');
+---
+
+<BaseLayout title={name} description={summary || undefined} image={images[0]?.full}>
+  <script slot="head" type="application/ld+json" is:inline set:html={structuredData} />
+  <PageTitle title={name} trail={[{ label: 'Produtos', href: routes.shop() }]} />
+  <div class="container product-page">
+    <div class="product-layout">
+      <ProductGallery images={images} client:load />
+      <div class="summary">
+        <h2 class="product_title">{name}</h2>
+        {price > 0 && (
+          <>
+            <p class="price">
+              <Price value={price} />
+            </p>
+            <span class="shipping-text">Frete</span>
+          </>
+        )}
+        <div class="short-description" set:html={product.shortDescriptionHtml} />
+        <ProductPurchase
+          client:load
+          product={{ id, name, price, attributes, variations }}
+          summary={summary}
+        />
+        <ProductTabs
+          client:load
+          slug={slug}
+          productName={name}
+          descriptionHtml={product.descriptionHtml}
+          rows={rows}
+        />
+      </div>
+    </div>
+  </div>
+  {related.length > 0 && (
+    <section class="related container">
+      <h2>Produtos relacionados</h2>
+      <ProductGrid products={related.map(toSummary)} client:visible />
+    </section>
+  )}
+</BaseLayout>
