@@ -1,0 +1,29 @@
+---
+import bannerImage from '@/assets/images/banners/loja.jpeg';
+import type { Category } from '@/domain/catalog/types';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCatalog } from '@/server/catalog';
+import { backgroundImage } from '@/server/images';
+import { toSummary } from '@/server/summaries';
+import { ShopListing } from './ShopListing';
+
+interface Props {
+  category?: Category;
+}
+
+const { category } = Astro.props;
+const { products, categories } = await getCatalog();
+const listed = category
+  ? products.filter((product) => product.categories.includes(category.slug))
+  : products;
+---
+
+<BaseLayout title={category?.name ?? 'Loja'} currentCategory={category?.slug}>
+  <ShopListing
+    client:load
+    products={listed.map(toSummary)}
+    categories={categories}
+    category={category}
+    bannerStyle={await backgroundImage(bannerImage)}
+  />
+</BaseLayout>

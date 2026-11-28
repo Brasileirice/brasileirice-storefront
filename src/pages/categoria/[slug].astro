@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import ShopPage from '@/components/shop/ShopPage.astro';
+import { getCatalog } from '@/server/catalog';
+
+export const getStaticPaths = (async () => {
+  const { categories } = await getCatalog();
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { category } = Astro.props as Props;
+---
+
+<ShopPage category={category} />
