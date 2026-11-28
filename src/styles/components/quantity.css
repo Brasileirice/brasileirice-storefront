@@ -1,0 +1,35 @@
+.qty {
+  display: inline-flex;
+  align-items: stretch;
+  height: 40px;
+}
+.qty button {
+  width: 38px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+}
+.qty button:hover {
+  background: #f5f5f5;
+  color: var(--ink);
+}
+.qty input {
+  width: 42px;
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-right: 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 400;
+  color: #475569;
+  padding: 4.8px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.qty input::-webkit-outer-spin-button,
+.qty input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

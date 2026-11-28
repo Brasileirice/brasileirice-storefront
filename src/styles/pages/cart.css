@@ -1,0 +1,243 @@
+.cart-page,
+.checkout-page,
+.account-page {
+  padding-top: 22px;
+  padding-bottom: 90px;
+}
+
+.shop-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.shop-table thead {
+  background: #fbfbfb;
+}
+.shop-table th {
+  font-weight: 700;
+  padding: 9.8px 14px;
+  color: var(--text);
+}
+.shop-table td {
+  padding: 9.8px 14px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+.shop-table .product-remove {
+  width: 67px;
+  text-align: center;
+}
+.shop-table .product-thumbnail {
+  width: 137px;
+}
+.shop-table .product-thumbnail img {
+  width: 70px;
+  aspect-ratio: 300/420;
+  object-fit: cover;
+  object-position: top;
+}
+.shop-table .product-name a {
+  color: var(--ink);
+  font-weight: 500;
+}
+.shop-table .product-name a:hover {
+  color: var(--gold);
+}
+.remove {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  color: #ccc;
+  border: 0;
+  background: none;
+  font-weight: 400;
+}
+.remove:hover {
+  color: #fff;
+  background: #e2401c;
+}
+.shop-table .qty button {
+  border-color: var(--line);
+}
+.cart-actions td {
+  text-align: right;
+}
+.cart-actions .coupon {
+  float: left;
+  display: flex;
+  gap: 9px;
+}
+.cart-actions input {
+  width: 221px;
+  height: 51px;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #475569;
+}
+.cart-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 29px;
+  align-items: start;
+}
+.panel {
+  border: 1px solid var(--line);
+  padding: 0 20px 20px;
+}
+.panel > h2 {
+  background: #fbfbfb;
+  margin: 0 -20px 20px;
+  padding: 29.4px 42px;
+}
+.panel .products {
+  grid-template-columns: repeat(2, 1fr);
+}
+.totals-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.totals-table th {
+  width: 40%;
+  text-align: left;
+  font-weight: 500;
+  padding: 9.8px 14px;
+  vertical-align: top;
+  color: var(--text);
+  line-height: 21px;
+}
+.totals-table td {
+  padding: 9.8px 14px;
+  line-height: 21px;
+}
+.totals-table tr + tr th,
+.totals-table tr + tr td {
+  border-top: 1px solid var(--line);
+}
+.shipping-methods li {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.shipping-methods label {
+  color: #000;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+.shipping-methods input {
+  accent-color: var(--ink);
+  margin-top: 4px;
+}
+.shipping-destination {
+  margin: 6px 0 10px;
+}
+.shipping-calc {
+  display: none;
+  gap: 8px;
+  margin-top: 10px;
+}
+.shipping-calc.is-open {
+  display: flex;
+}
+.shipping-calc input {
+  flex: 1;
+  height: 40px;
+  border: 1px solid var(--line);
+  padding: 0 10px;
+  font-weight: 500;
+  min-width: 0;
+}
+.shipping-calc button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  padding: 0 14px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.checkout-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+  padding: 15.4px;
+  font-size: 15.4px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 27.72px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+.checkout-btn:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 921px) {
+  .cart-bottom {
+    grid-template-columns: 1fr;
+  }
+  .shop-table thead {
+    display: none;
+  }
+  .shop-table tr {
+    display: block;
+    border-top: 1px solid var(--line);
+  }
+  .shop-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0;
+    text-align: right;
+  }
+  .shop-table td::before {
+    content: attr(data-title);
+    font-weight: 700;
+    text-align: left;
+  }
+  .shop-table td.product-remove,
+  .shop-table td.product-thumbnail {
+    justify-content: center;
+    width: auto;
+  }
+  .shop-table td.product-remove::before,
+  .shop-table td.product-thumbnail::before {
+    content: none;
+  }
+  .shop-table tbody tr:first-child {
+    border-top: 0;
+  }
+  .cart-actions td {
+    display: block;
+  }
+  .cart-actions .coupon {
+    float: none;
+    margin-bottom: 10px;
+  }
+  .cart-actions input {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .panel .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 40px;
+  }
+}

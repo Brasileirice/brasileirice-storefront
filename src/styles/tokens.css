@@ -1,0 +1,25 @@
+:root {
+  --gold: #bea669;
+  --ink: #131313;
+  --black: #000;
+  --text: rgba(0, 0, 0, 0.46);
+  --muted: #727272;
+  --line: rgba(0, 0, 0, 0.14);
+  --line-soft: #e4e4e4;
+  --swatch-line: rgba(0, 0, 0, 0.125);
+  --footer-bg: #fcfcfc;
+  --footer-bar: #292929;
+  --green: #77a464;
+  --whats: #25d366;
+  --badge: #10b981;
+  --drawer-line: #e5e7eb;
+  --drawer-ink: #1f2937;
+
+  --ff-body: 'Montserrat', sans-serif;
+  --ff-head: 'Bellota Text', display, sans-serif;
+  --ff-nav: 'Be Vietnam Pro', sans-serif;
+  --ff-bar: 'Roboto', sans-serif;
+  --ff-footer: Verdana, Geneva, sans-serif;
+
+  --container: 1240px;
+}

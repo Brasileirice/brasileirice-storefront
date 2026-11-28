@@ -1,0 +1,90 @@
+/* =========================================================
+   BANNER DE PÁGINA (Loja / categorias)
+   ========================================================= */
+.page-banner {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  padding: 216px 24px;
+  background-color: #eee;
+  background-size: cover;
+  background-position: center;
+}
+.page-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.page-banner > * {
+  position: relative;
+}
+.page-banner h1 {
+  color: #fff;
+  font-size: 75px;
+  line-height: 90px;
+  margin: 0 0 10px;
+}
+.breadcrumbs {
+  font-size: 14px;
+  color: #fff;
+}
+.breadcrumbs a {
+  color: #fff;
+}
+.breadcrumbs a:hover {
+  color: var(--gold);
+}
+.breadcrumbs .sep {
+  margin: 0 6px;
+}
+
+/* Hero das páginas institucionais (Sobre / Contato) */
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  padding: 0 24px;
+}
+.hero h1 {
+  color: #fff;
+  margin: 0;
+}
+
+/* Título simples (produto, carrinho, checkout, conta) */
+.page-title {
+  padding-top: 60px;
+}
+.page-title h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+.page-title .breadcrumbs {
+  color: var(--text);
+  font-family: var(--ff-head);
+  font-weight: 300;
+}
+.page-title .breadcrumbs a {
+  color: var(--ink);
+}
+.page-title .breadcrumbs a:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 921px) {
+  .page-banner h1 {
+    font-size: 68.4px;
+    line-height: 1.2;
+  }
+  .page-banner {
+    padding: 70px 24px;
+  }
+  .hero {
+    min-height: 380px;
+  }
+}
