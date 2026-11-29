@@ -25,7 +25,7 @@
   font-style: italic;
 }
 .search input[type='search']:focus {
-  border-color: var(--gold);
+  border-color: var(--ink);
 }
 .search button {
   position: relative;

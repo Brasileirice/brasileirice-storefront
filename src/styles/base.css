@@ -34,7 +34,7 @@ a {
     border-color 0.2s;
 }
 a:hover {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 button,
 input,
@@ -101,6 +101,36 @@ h6 {
   overflow: hidden;
   clip: rect(1px, 1px, 1px, 1px);
   white-space: nowrap;
+}
+/* O link "Pular para o conteúdo" precisa aparecer quando recebe foco pelo teclado. */
+.screen-reader-text:focus-visible {
+  position: fixed !important;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  width: auto;
+  height: auto;
+  clip: auto;
+  padding: 12px 16px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Foco visível (teclado) ---------- */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+/* Sobre fotos e fundos escuros o anel escuro some. */
+.slider :focus-visible,
+.cta :focus-visible,
+.page-banner :focus-visible,
+.footer-bar :focus-visible,
+.fab-cart:focus-visible,
+.drawer__checkout a:focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 4px var(--ink);
 }
 .icon {
   width: 1em;
