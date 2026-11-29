@@ -21,7 +21,7 @@
   outline: none;
 }
 .search input[type='search']::placeholder {
-  color: #888;
+  color: #6b6b6b;
   font-style: italic;
 }
 .search input[type='search']:focus {
@@ -33,7 +33,7 @@
   height: 40px;
   border: 0;
   background: var(--gold);
-  color: #fff;
+  color: var(--ink);
   border-radius: 0 3px 3px 0;
   display: inline-flex;
   align-items: center;
@@ -98,7 +98,7 @@
 }
 .search-suggestions mark {
   background: none;
-  color: var(--gold);
+  color: var(--gold-dark);
   font-weight: 700;
 }
 .search-suggestions .s-price {

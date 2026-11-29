@@ -81,7 +81,7 @@
   color: var(--black);
 }
 .product-card__title a:hover {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 .price {
   font-size: 12.6px;

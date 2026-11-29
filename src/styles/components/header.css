@@ -11,11 +11,11 @@
 .topbar p {
   margin: 0;
   font-family: var(--ff-bar);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 14px;
   letter-spacing: 2.2px;
   line-height: 14px;
-  color: #fff;
+  color: var(--ink); /* branco sobre dourado ficava em 2.4:1 */
   text-transform: uppercase;
 }
 
@@ -83,7 +83,7 @@
   display: inline-flex;
 }
 .account-icon:hover {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 
 .header-divider {
@@ -108,7 +108,7 @@
 }
 .main-nav a:hover,
 .main-nav a.is-current {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 
 /* Cabeçalho mobile */

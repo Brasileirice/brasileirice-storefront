@@ -274,19 +274,19 @@
 .stars button {
   border: 0;
   background: none;
-  color: #ccc;
+  color: #949494; /* 3:1, mínimo para ícones */
   font-size: 20px;
   padding: 0;
 }
 .stars button.is-on {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 .review-item {
   border-bottom: 1px solid var(--line);
   padding: 14px 0;
 }
 .review-item .stars-static {
-  color: var(--gold);
+  color: var(--gold-dark);
   letter-spacing: 2px;
 }
 

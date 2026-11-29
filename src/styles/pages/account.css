@@ -43,7 +43,7 @@
 .account-nav li.is-active a,
 .account-nav li a:hover,
 .account-nav li button:hover {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 .orders-table {
   width: 100%;

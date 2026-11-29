@@ -1,8 +1,9 @@
 :root {
-  --gold: #bea669;
+  --gold: #bea669; /* decorativo: fundos e bordas, nunca texto sobre branco */
+  --gold-dark: #8a7334; /* texto dourado sobre branco e fundo de texto branco (4.6:1) */
   --ink: #131313;
   --black: #000;
-  --text: rgba(0, 0, 0, 0.46);
+  --text: #616161; /* 6.2:1 sobre branco */
   --muted: #727272;
   --line: rgba(0, 0, 0, 0.14);
   --line-soft: #e4e4e4;

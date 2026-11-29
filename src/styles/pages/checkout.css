@@ -242,8 +242,8 @@
   text-transform: uppercase;
 }
 .place-order:hover {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
 }
 .privacy {
   font-size: 12px;

@@ -31,7 +31,7 @@
   display: inline-flex;
 }
 .footer-social a:hover {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 .footer-col h3 {
   font-family: var(--ff-head);
@@ -52,7 +52,7 @@
   color: var(--muted);
 }
 .footer-menu a:hover {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 .footer-contact li {
   display: flex;
@@ -69,7 +69,7 @@
   gap: 5px;
 }
 .footer-contact a:hover {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 .footer-contact svg {
   flex: 0 0 14px;

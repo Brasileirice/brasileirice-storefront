@@ -53,7 +53,7 @@
   font-weight: 600;
 }
 .notice a:hover {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 .cart-empty {
   text-align: center;

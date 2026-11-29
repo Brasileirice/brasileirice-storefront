@@ -209,7 +209,7 @@
   border-radius: 50%;
   border: 0;
   background: var(--gold);
-  color: #fff;
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
