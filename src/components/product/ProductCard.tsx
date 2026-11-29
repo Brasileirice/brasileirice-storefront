@@ -21,6 +21,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
   const url = routes.product(product.slug);
   const [cover, hover] = product.images;
   const attributes = variationAttributes(product);
+  const purchasable = isPurchasable(product);
 
   useEffect(() => {
     if (element.current) observeReveal(element.current);
@@ -30,8 +31,6 @@ export function ProductCard({ product }: { product: ProductSummary }) {
     if (!isSelectionComplete(product, selection)) {
       /* Falta escolher algo: leva ao produto mantendo o que já foi marcado. */
       location.href = routes.product(product.slug, selectionToQuery(selection));
-    } else if (!isPurchasable(product)) {
-      location.href = url;
     } else if (addToCart(product, selection)) {
       announceAddedToCart();
     }
@@ -45,23 +44,26 @@ export function ProductCard({ product }: { product: ProductSummary }) {
           <img class="img-hover" src={hover.thumb} alt="" loading="lazy" width="300" height="420" />
         )}
       </a>
-      <button
-        type="button"
-        class="product-card__quick"
-        aria-label={`Adicionar ${product.name} ao carrinho`}
-        title="Adicionar ao carrinho"
-        onClick={quickAdd}
-      >
-        <Icon name="bag" />
-      </button>
+      {purchasable && (
+        <button
+          type="button"
+          class="product-card__quick"
+          aria-label={`Adicionar ${product.name} ao carrinho`}
+          title="Adicionar ao carrinho"
+          onClick={quickAdd}
+        >
+          <Icon name="bag" />
+        </button>
+      )}
       <h2 class="product-card__title">
         <a href={url}>{product.name}</a>
       </h2>
-      {product.price > 0 && (
+      {purchasable && product.price > 0 && (
         <span class="price">
           <Price value={product.price} />
         </span>
       )}
+      {!purchasable && <span class="price price--unavailable">Indisponível</span>}
       {attributes.map((attribute) => (
         <Swatches
           key={attribute.name}

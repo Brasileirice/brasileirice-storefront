@@ -97,6 +97,11 @@
   margin-bottom: 6.3px;
   display: block;
 }
+.price--unavailable {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 .price .amount {
   white-space: nowrap;
 }
