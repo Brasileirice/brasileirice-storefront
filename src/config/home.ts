@@ -12,8 +12,8 @@ export const HERO_SLIDES = [
 
 /** Slugs dos produtos exibidos em "Novidades", na ordem. */
 export const NEW_ARRIVALS = [
-  'acucena-toile-de-jouy-copia',
-  'calcinha-mana-listra-colorida-copia',
-  'calcinha-margareth-croco',
+  'acucena-toile-de-jouy',
   'calcinha-mana-listra-colorida',
+  'calcinha-margareth-croco',
+  'maio-nancy-verde-croco',
 ] as const;

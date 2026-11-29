@@ -2,10 +2,14 @@
   "id": 189,
   "name": "CALCINHA MANA LISTRA COLORIDA",
   "sku": "139",
-  "price": 0,
-  "releaseOrder": 189,
+  "price": 147,
+  "releaseOrder": 4012,
   "categories": ["calcinhas"],
   "images": [
+    {
+      "src": "../../assets/images/products/calcinha-mana-listra-colorida-recorte.png",
+      "alt": ""
+    },
     {
       "src": "../../assets/images/products/calcinha-mana-listra-colorida.webp",
       "alt": ""
@@ -44,7 +48,44 @@
       ]
     }
   ],
-  "variations": [],
+  "variations": [
+    {
+      "id": 4018,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 147,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4019,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 147,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4020,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 147,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 4021,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 147,
+      "inStock": true,
+      "stock": null
+    }
+  ],
   "details": {
     "Peso": "1000 g",
     "Dimensões": "10 × 10 × 10 cm"

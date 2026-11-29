@@ -3,9 +3,13 @@
   "name": "Açucena Toile de jouy",
   "sku": "",
   "price": 149,
-  "releaseOrder": 187,
+  "releaseOrder": 4028,
   "categories": ["tops"],
   "images": [
+    {
+      "src": "../../assets/images/products/acucena-toile-de-jouy-recorte.png",
+      "alt": ""
+    },
     {
       "src": "../../assets/images/products/acucena-toile-de-jouy.webp",
       "alt": ""
@@ -122,7 +126,7 @@
     }
   ],
   "details": {
-    "Peso": "1000 g",
+    "Peso": "300 g",
     "Dimensões": "10 × 10 × 10 cm"
   }
 }
