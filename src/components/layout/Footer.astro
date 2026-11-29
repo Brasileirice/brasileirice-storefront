@@ -8,20 +8,21 @@ import { routes } from '@/lib/routes';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 const policies = (await getCollection('policies')).sort((a, b) => a.data.order - b.data.order);
-const institutional = [
-  { label: 'Home', href: routes.home() },
+const browse = [
   { label: 'Loja', href: routes.shop() },
   { label: 'Sobre nós', href: routes.about() },
   { label: 'Contato', href: routes.contact() },
+  { label: 'Minha conta', href: routes.account() },
 ];
 ---
 
 <footer class="site-footer" id="colophon">
-  <div class="footer-grid">
+  <div class="container footer-grid">
     <div class="footer-brand">
-      <a href={routes.home()}>
-        <Image src={logo} alt={STORE.name} width={194} />
+      <a href={routes.home()} class="footer-brand__logo">
+        <Image src={logo} alt={STORE.name} width={240} />
       </a>
+      <p>Moda praia autêntica, com a essência do Brasil.</p>
       <div class="footer-social">
         <a href={STORE.social.instagram} target="_blank" rel="noopener" aria-label="Instagram">
           <Icon name="instagram" />
@@ -31,48 +32,56 @@ const institutional = [
         </a>
       </div>
     </div>
-    <div class="footer-col">
-      <h3>Institucional</h3>
-      <nav class="footer-menu" aria-label="Institucional">
-        {institutional.map((link) => (
-          <a href={link.href}>{link.label}</a>
+
+    <nav class="footer-col" aria-labelledby="footer-browse">
+      <h3 id="footer-browse">Navegue</h3>
+      <ul>
+        {browse.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
         ))}
-      </nav>
-    </div>
-    <div class="footer-col">
-      <h3>Políticas</h3>
-      <nav class="footer-menu" aria-label="Políticas">
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-labelledby="footer-policies">
+      <h3 id="footer-policies">Políticas</h3>
+      <ul>
         {policies.map(({ id, data }) => (
-          <a href={routes.policy(id)}>{data.title}</a>
+          <li>
+            <a href={routes.policy(id)}>{data.title}</a>
+          </li>
         ))}
-      </nav>
-    </div>
+      </ul>
+    </nav>
+
     <div class="footer-col">
       <h3>Atendimento</h3>
-      <ul class="footer-contact">
-        <li>
-          <a href={STORE.address.mapsUrl} target="_blank" rel="noopener">
-            <Icon name="mapMarker" />
-            <span>{STORE.address.short}</span>
-          </a>
-        </li>
+      <ul>
         <li>
           <a href={whatsappUrl(STORE.whatsapp.number)} target="_blank" rel="noopener">
-            <Icon name="whatsapp" />
-            <span>{STORE.whatsapp.label}</span>
+            WhatsApp {STORE.whatsapp.label}
           </a>
         </li>
         <li>
-          <Icon name="envelope" />
-          <span>{STORE.email}</span>
+          <a href={STORE.phone.href}>Telefone {STORE.phone.label}</a>
+        </li>
+        <li>
+          <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
+        </li>
+        <li>
+          <a href={STORE.address.mapsUrl} target="_blank" rel="noopener">
+            {STORE.address.short}
+          </a>
         </li>
       </ul>
     </div>
   </div>
+
+  <div class="container footer-bottom">
+    <p>
+      © {new Date().getFullYear()} {STORE.name}. Todos os direitos reservados.
+    </p>
+    <p>CNPJ {STORE.cnpj}</p>
+  </div>
 </footer>
-<div class="footer-bar">
-  <p>
-    Copyright © {new Date().getFullYear()} | {STORE.name}
-    {STORE.cnpj} | Todos os direitos reservados
-  </p>
-</div>

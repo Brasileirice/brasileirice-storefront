@@ -125,7 +125,6 @@ h6 {
 .slider :focus-visible,
 .feature--dark :focus-visible,
 .page-banner :focus-visible,
-.footer-bar :focus-visible,
 .fab-cart:focus-visible,
 .drawer__checkout a:focus-visible {
   outline-color: #fff;
