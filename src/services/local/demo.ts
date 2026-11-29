@@ -8,7 +8,7 @@
  *
  * Os dados são fictícios. O login de demonstração aceita qualquer senha.
  */
-import type { User } from '@/domain/account/account';
+import type { Profile, User } from '@/domain/account/account';
 import type { Address } from '@/domain/checkout/form';
 import { formatDeliveryAddress, type Order } from '@/domain/order/order';
 import type { SavedAddresses } from '../contracts';
@@ -83,12 +83,20 @@ const orders = (): Order[] => [
   },
 ];
 
-/** Substitui usuário, endereços e pedidos guardados no navegador pelos de exemplo. */
+/** Substitui usuário, perfil, endereços e pedidos guardados no navegador pelos de exemplo. */
 export const loadDemoAccount = (store: KeyValueStore): User => {
   const user: User = { email: DEMO_EMAIL, since: daysAgo(60) };
   const addresses: SavedAddresses = { billing: address, shipping: address };
   store.set('user', user);
   store.set('addresses', addresses);
   store.set('orders', orders());
+  const profile: Profile = {
+    firstName: 'Cliente',
+    lastName: 'Teste',
+    phone: address.phone,
+    birthDate: '1995-01-15',
+    newsletter: true,
+  };
+  store.set('profile', profile);
   return user;
 };

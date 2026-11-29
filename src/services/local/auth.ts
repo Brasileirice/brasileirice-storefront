@@ -27,5 +27,13 @@ export const createDemoAuthService = (store: KeyValueStore): AuthService => {
     async logout() {
       store.remove(KEY);
     },
+    async updateEmail(email) {
+      const current = store.get<User | null>(KEY, null);
+      const user = { email, since: current?.since ?? new Date().toISOString() };
+      store.set(KEY, user);
+      return user;
+    },
+    /* Demonstração: não há senha guardada para conferir, então a troca sempre "funciona". */
+    async changePassword() {},
   };
 };

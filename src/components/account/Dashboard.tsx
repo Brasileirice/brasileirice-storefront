@@ -1,72 +1,89 @@
-import type { User } from '@/domain/account/account';
+import { useEffect, useState } from 'preact/hooks';
+import { Icon } from '@/components/ui/Icon';
+import type { IconName } from '@/components/ui/icons';
+import { initials, type Profile, type User } from '@/domain/account/account';
 import { currentQuery } from '@/lib/dom';
-import { formatDate } from '@/lib/date';
 import { routes } from '@/lib/routes';
+import { customerService } from '@/services';
+import { AccountDetails } from './AccountDetails';
 import { AddressTab } from './AddressTab';
 import { OrdersTab } from './OrdersTab';
+import { Overview } from './Overview';
 
-const TABS = [
-  ['painel', 'Painel'],
-  ['pedidos', 'Pedidos'],
-  ['enderecos', 'Endereços'],
-  ['detalhes', 'Detalhes da conta'],
-] as const;
+const TABS: ReadonlyArray<readonly [key: string, label: string, icon: IconName]> = [
+  ['painel', 'Painel', 'grid'],
+  ['pedidos', 'Pedidos', 'bag'],
+  ['enderecos', 'Endereços', 'pin'],
+  ['detalhes', 'Detalhes da conta', 'user'],
+];
 
-export function Dashboard({ user, onLogout }: { user: User; onLogout: () => void }) {
+interface Props {
+  user: User;
+  onUserChange: (user: User) => void;
+  onLogout: () => void;
+}
+
+export function Dashboard({ user, onUserChange, onLogout }: Props) {
   /* A ilha só existe no navegador, então a aba pode ser lida direto da URL. */
-  const tab = currentQuery().get('aba') ?? 'painel';
+  const requested = currentQuery().get('aba') ?? 'painel';
+  const tab = TABS.some(([key]) => key === requested) ? requested : 'painel';
+
+  /* O perfil fica aqui para o nome na lateral mudar assim que os detalhes forem salvos. */
+  const [profile, setProfile] = useState<Profile | null>(null);
+  useEffect(() => {
+    void customerService.getProfile().then(setProfile);
+  }, []);
+
+  const fullName = `${profile?.firstName ?? ''} ${profile?.lastName ?? ''}`.trim();
 
   const content = () => {
     if (tab === 'pedidos') return <OrdersTab />;
     if (tab === 'enderecos') return <AddressTab />;
     if (tab === 'detalhes') {
       return (
-        <>
-          <p>
-            <strong>E-mail:</strong> {user.email}
-          </p>
-          <p>
-            <strong>Cliente desde:</strong> {formatDate(user.since)}
-          </p>
-        </>
+        <AccountDetails
+          user={user}
+          profile={profile}
+          onSaved={(nextUser, nextProfile) => {
+            onUserChange(nextUser);
+            setProfile(nextProfile);
+          }}
+        />
       );
     }
-    return (
-      <>
-        <p>
-          Olá <strong>{user.email}</strong> (não é <strong>{user.email}</strong>?{' '}
-          <button type="button" class="link-btn" onClick={onLogout}>
-            Sair
-          </button>
-          )
-        </p>
-        <p>
-          A partir do painel de controle de sua conta, você pode ver suas{' '}
-          <a href={routes.account('pedidos')}>compras recentes</a>, gerenciar seus{' '}
-          <a href={routes.account('enderecos')}>endereços de entrega e faturamento</a>, e{' '}
-          <a href={routes.account('detalhes')}>editar sua senha e detalhes da conta</a>.
-        </p>
-      </>
-    );
+    return <Overview user={user} profile={profile} />;
   };
 
   return (
     <div class="account-dashboard">
-      <nav aria-label="Minha conta">
-        <ul class="account-nav">
-          {TABS.map(([key, label]) => (
-            <li key={key} class={key === tab ? 'is-active' : ''}>
-              <a href={routes.account(key)}>{label}</a>
-            </li>
-          ))}
-          <li>
-            <button type="button" onClick={onLogout}>
-              Sair
-            </button>
-          </li>
-        </ul>
-      </nav>
-      <div>{content()}</div>
+      <aside class="account-side">
+        <div class="account-user">
+          <span class="account-user__avatar" aria-hidden="true">
+            {initials(user, profile)}
+          </span>
+          <div class="account-user__text">
+            <strong>{fullName || 'Minha conta'}</strong>
+            <span>{user.email}</span>
+          </div>
+        </div>
+        <nav aria-label="Minha conta">
+          <ul class="account-nav">
+            {TABS.map(([key, label, icon]) => (
+              <li key={key}>
+                <a href={routes.account(key)} aria-current={key === tab ? 'page' : undefined}>
+                  <Icon name={icon} />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <button type="button" class="account-logout" onClick={onLogout}>
+          <Icon name="logout" />
+          Sair da conta
+        </button>
+      </aside>
+      <div class="account-main">{content()}</div>
     </div>
   );
 }

@@ -122,6 +122,37 @@ export const ICONS = {
     ),
   },
   check: { viewBox: '0 0 24 24', body: path('M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z') },
+  /* Ícones de traço da área "Minha conta", no mesmo desenho de `user` e `bag`. */
+  grid: {
+    viewBox: '0 0 24 24',
+    strokeWidth: 1.5,
+    body: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  },
+  pin: {
+    viewBox: '0 0 24 24',
+    strokeWidth: 1.5,
+    body: `${path('M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z')}<circle cx="12" cy="9.5" r="2.5"/>`,
+  },
+  shield: {
+    viewBox: '0 0 24 24',
+    strokeWidth: 1.5,
+    body: `${path('M12 3 5 6v5.5c0 4.4 3 8.2 7 9.5 4-1.3 7-5.1 7-9.5V6l-7-3z')}${path('m9 12 2 2 4-4')}`,
+  },
+  edit: {
+    viewBox: '0 0 24 24',
+    strokeWidth: 1.5,
+    body: `${path('M4 20h4L19 9l-4-4L4 16v4z')}${path('m13.5 6.5 4 4')}`,
+  },
+  logout: {
+    viewBox: '0 0 24 24',
+    strokeWidth: 1.5,
+    body: `${path('M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3')}${path('M10 17l-5-5 5-5')}${path('M5 12h11')}`,
+  },
+  arrowRight: {
+    viewBox: '0 0 24 24',
+    strokeWidth: 1.5,
+    body: path('M5 12h14m-5-5 5 5-5 5'),
+  },
 } satisfies Record<string, IconShape>;
 
 export type IconName = keyof typeof ICONS;

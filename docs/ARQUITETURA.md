@@ -42,15 +42,15 @@ Os componentes conhecem apenas as interfaces de
 escolha da implementação acontece em um único arquivo,
 [`src/services/index.ts`](../src/services/index.ts).
 
-| Contrato          | Hoje                       | O que a API precisa oferecer           |
-| ----------------- | -------------------------- | -------------------------------------- |
-| `CatalogService`  | `/api/catalog.json` gerado | Produtos e categorias (tipo `Catalog`) |
-| `ShippingService` | Tabela local               | Cotação por CEP e quantidade de peças  |
-| `AddressService`  | ViaCEP                     | (pode continuar no ViaCEP)             |
-| `OrderService`    | `localStorage`             | Criar, listar e consultar pedidos      |
-| `AuthService`     | Demonstração               | Login, cadastro, sessão e saída        |
-| `CustomerService` | `localStorage`             | Endereços do cliente                   |
-| `ReviewService`   | `localStorage`             | Listar e publicar avaliações           |
+| Contrato          | Hoje                       | O que a API precisa oferecer                               |
+| ----------------- | -------------------------- | ---------------------------------------------------------- |
+| `CatalogService`  | `/api/catalog.json` gerado | Produtos e categorias (tipo `Catalog`)                     |
+| `ShippingService` | Tabela local               | Cotação por CEP e quantidade de peças                      |
+| `AddressService`  | ViaCEP                     | (pode continuar no ViaCEP)                                 |
+| `OrderService`    | `localStorage`             | Criar, listar e consultar pedidos                          |
+| `AuthService`     | Demonstração               | Login, cadastro, sessão, saída, troca de e-mail e de senha |
+| `CustomerService` | `localStorage`             | Endereços e dados pessoais do cliente                      |
+| `ReviewService`   | `localStorage`             | Listar e publicar avaliações                               |
 
 Para o catálogo, há dois pontos de troca: `src/server/catalog.ts` (páginas geradas no
 build) e `CatalogService` (carrinho e busca no navegador). Se preços e estoque passarem a

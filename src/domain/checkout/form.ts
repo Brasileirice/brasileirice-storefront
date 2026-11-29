@@ -1,3 +1,4 @@
+import type { CepAddress } from '@/domain/address/address';
 import { isValidCep } from '@/domain/shipping/shipping';
 import { isValidEmail } from '@/lib/validation';
 
@@ -57,6 +58,42 @@ const REQUIRED: ReadonlyArray<readonly [AddressKey, string]> = [
   ['state', 'Estado'],
   ['email', 'Endereço de e-mail'],
 ];
+
+/** Completa rua, cidade e estado a partir da consulta de CEP, sem apagar o que já foi digitado. */
+export const applyCep = (current: Address, found: CepAddress): Address => ({
+  ...current,
+  address1:
+    current.address1 ||
+    [found.street, found.district].filter(Boolean).join(', ') + (found.street ? ', ' : ''),
+  city: found.city,
+  state: found.state,
+});
+
+/** Endereço com o mínimo para entrega preenchido. */
+export const isAddressFilled = (address: Address | null | undefined): address is Address =>
+  !!address && !!address.firstName.trim() && !!address.address1.trim() && !!address.city.trim();
+
+/** Valida um endereço isolado (edição em "Minha conta"). */
+export const validateAddress = (kind: AddressKind, address: Address): FormError[] => {
+  const errors: FormError[] = [];
+  for (const [key, label] of REQUIRED) {
+    if (kind === 'shipping' && key === 'email') continue;
+    if (!address[key].trim()) {
+      errors.push({ field: `${kind}.${key}`, subject: label, message: 'é um campo obrigatório.' });
+    }
+  }
+  if (address.postcode && !isValidCep(address.postcode)) {
+    errors.push({ field: `${kind}.postcode`, subject: 'CEP', message: 'não é um CEP válido.' });
+  }
+  if (kind === 'billing' && address.email && !isValidEmail(address.email)) {
+    errors.push({
+      field: 'billing.email',
+      subject: 'Endereço de e-mail',
+      message: 'não é válido.',
+    });
+  }
+  return errors;
+};
 
 export const validateCheckout = (form: CheckoutForm, hasShipping: boolean): FormError[] => {
   const errors: FormError[] = [];

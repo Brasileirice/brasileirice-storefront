@@ -28,6 +28,25 @@ export interface Order extends OrderDraft {
   status: string;
 }
 
+export type OrderTone = 'pending' | 'shipped' | 'done' | 'neutral';
+
+/** Tom visual do status. A cor sempre acompanha o texto do status, nunca o substitui. */
+export const orderTone = (status: string): OrderTone => {
+  const value = status.toLowerCase();
+  if (value.includes('aguardando')) return 'pending';
+  if (value.includes('enviado') || value.includes('transporte')) return 'shipped';
+  if (value.includes('entregue') || value.includes('concluído')) return 'done';
+  return 'neutral';
+};
+
+export const itemCount = (order: Pick<Order, 'items'>) =>
+  order.items.reduce((total, item) => total + item.quantity, 0);
+
+export const itemCountLabel = (order: Pick<Order, 'items'>) => {
+  const count = itemCount(order);
+  return `${count} ${count === 1 ? 'item' : 'itens'}`;
+};
+
 export const formatDeliveryAddress = (address: Address) =>
   [
     address.address1,

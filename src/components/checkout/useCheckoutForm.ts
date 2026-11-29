@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { PAYMENT_METHODS } from '@/config/store';
 import type { CepAddress } from '@/domain/address/address';
 import {
+  applyCep,
   emptyAddress,
   type Address,
   type AddressKind,
@@ -21,15 +22,6 @@ const initialForm = (): CheckoutForm => ({
 });
 
 /** Preenche o endereço a partir do CEP sem apagar uma rua já digitada. */
-const applyCep = (current: Address, found: CepAddress): Address => ({
-  ...current,
-  address1:
-    current.address1 ||
-    [found.street, found.district].filter(Boolean).join(', ') + (found.street ? ', ' : ''),
-  city: found.city,
-  state: found.state,
-});
-
 export const useCheckoutForm = () => {
   const [form, setForm] = useState(initialForm);
 

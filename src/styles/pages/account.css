@@ -23,46 +23,537 @@
   margin-top: 14px;
   font-weight: var(--fw-medium);
 }
+/* =========================================================
+   MINHA CONTA (logada)
+   ========================================================= */
 .account-dashboard {
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 48px;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  padding-bottom: 80px;
 }
-.account-nav li a,
-.account-nav li button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 12px 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
+
+/* ---------- Lateral ---------- */
+.account-side {
+  position: sticky;
+  top: 24px;
+  border: 1px solid var(--line-soft);
+  padding: 24px 16px 16px;
+}
+.account-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 20px;
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: 12px;
+}
+.account-user__avatar {
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-head);
+  font-size: var(--fs-lg);
+}
+.account-user__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.account-user__text strong {
   color: var(--ink);
   font-weight: var(--fw-semibold);
 }
-.account-nav li.is-active a,
-.account-nav li a:hover,
-.account-nav li button:hover {
+.account-user__text span {
+  font-size: var(--fs-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-nav a,
+.account-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  text-align: left;
+  transition:
+    background-color var(--dur-base),
+    color var(--dur-base),
+    border-color var(--dur-base);
+}
+.account-nav .icon,
+.account-logout .icon {
+  font-size: 20px;
+}
+.account-nav a:hover {
+  background: #faf8f4;
   color: var(--gold-dark);
 }
+.account-nav a[aria-current='page'] {
+  background: var(--sand);
+  border-left-color: var(--gold-dark);
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+}
+/* "Sair" fica separado da navegação, como ação de outro tipo. */
+.account-logout {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text);
+}
+.account-logout:hover {
+  color: #b81c23;
+}
+
+/* ---------- Área principal ---------- */
+.account-main {
+  min-width: 0;
+}
+.account-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.account-head h2 {
+  margin: 0 0 6px;
+}
+.account-head p {
+  margin: 0;
+}
+.account-card,
+.address-card {
+  border: 1px solid var(--line-soft);
+  background: #fff;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.account-card--sand {
+  background: var(--sand);
+  border-color: transparent;
+}
+.account-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.account-card__head h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--ff-body);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+}
+.account-card__head h3 .icon {
+  font-size: 20px;
+  color: var(--gold-dark);
+}
+.account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+}
+.account-link:hover {
+  color: var(--gold-dark);
+}
+.account-link .icon {
+  transition: translate var(--dur-base) var(--ease-out);
+}
+.account-link:hover .icon {
+  translate: 3px 0;
+}
+.account-muted {
+  margin: 0 0 16px;
+}
+.account-empty {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+.account-empty p {
+  margin-bottom: 20px;
+}
+.account-skeleton {
+  height: 240px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eeeae3 25%, #f8f6f2 50%, #eeeae3 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+/* ---------- Painel ---------- */
+.account-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 24px;
+  border: 1px solid var(--line-soft);
+  color: var(--text);
+  transition:
+    border-color var(--dur-base),
+    translate var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base);
+}
+.stat-card:hover {
+  color: var(--text);
+  border-color: var(--gold);
+  translate: 0 -2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.stat-card__label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+.stat-card__value {
+  font-family: var(--ff-head);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-card__hint {
+  font-size: var(--fs-sm);
+}
+.latest-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  gap: 24px;
+  align-items: center;
+}
+.latest-order__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.latest-order__meta strong {
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+}
+.latest-order__meta span:not(.order-status) {
+  font-size: var(--fs-sm);
+}
+.latest-order__items li {
+  padding: 4px 0;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+}
+.latest-order__items li span {
+  color: var(--text);
+}
+.latest-order__total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.latest-order__total span {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+.latest-order__total strong {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}
+.latest-order__total .btn {
+  padding: 14px 22px;
+}
+.account-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.account-pair .account-card {
+  margin-bottom: 0;
+}
+
+/* ---------- Status dos pedidos (cor sempre junto do texto) ---------- */
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  background: #f1f1f1;
+  color: #444;
+}
+.order-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.order-status--pending {
+  background: #fdf3e1;
+  color: #8a5a00;
+}
+.order-status--shipped {
+  background: #e8f0fb;
+  color: #1f4f96;
+}
+.order-status--done {
+  background: #e7f4ea;
+  color: #1e6b34;
+}
+
+/* ---------- Pedidos ---------- */
 .orders-table {
   width: 100%;
   border-collapse: collapse;
+  border: 1px solid var(--line-soft);
 }
 .orders-table th,
 .orders-table td {
-  padding: 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line-soft);
   text-align: left;
+  vertical-align: middle;
 }
 .orders-table th {
-  color: #000;
+  background: #faf8f4;
+  color: var(--ink);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+.orders-table td strong {
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.orders-table__count {
+  display: block;
+  font-size: var(--fs-xs);
+}
+.orders-table td:last-child {
+  text-align: right;
+}
+
+/* ---------- Endereços ---------- */
+.address-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.address-card {
+  margin-bottom: 0;
+  transition: border-color var(--dur-base);
+}
+.address-card.is-editing {
+  grid-column: 1 / -1;
+  border-color: var(--ink);
+}
+.address-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-style: normal;
+}
+.address-lines strong {
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+  margin-bottom: 4px;
+}
+.address-form .fields {
+  margin-bottom: 8px;
+}
+.address-form__copy {
+  margin: -8px 0 12px;
+}
+
+/* ---------- Formulários da conta ---------- */
+.account-main .field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: #b81c23;
+}
+.account-main .field input[aria-invalid='true'] {
+  border-color: #b81c23;
+}
+.account-main .field .field-hint {
+  display: block;
+  margin-top: 4px;
+}
+.account-main .field input {
+  height: 44px;
+}
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0 0;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.check-row input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ink);
+}
+.check-row small {
+  display: block;
+  color: var(--text);
+  font-size: var(--fs-xs);
+}
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 24px;
+}
+.form-actions .link-btn {
+  min-height: 44px;
+}
+.account-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #1e6b34;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+.account-main > .account-toast {
+  display: flex;
+  margin: -16px 0 16px;
 }
 
 @media (max-width: 921px) {
   .account-grid,
   .account-dashboard {
     grid-template-columns: 1fr;
+  }
+  /* minmax(0, 1fr): sem isso a faixa de abas rolável alarga a coluna e a página. */
+  .account-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .account-side {
+    position: static;
+    min-width: 0;
+  }
+  /* No celular a navegação vira uma faixa rolável de abas. */
+  .account-nav {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .account-nav a {
+    white-space: nowrap;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+  }
+  .account-nav a[aria-current='page'] {
+    border-bottom-color: var(--gold-dark);
+  }
+  .latest-order {
+    grid-template-columns: 1fr;
+  }
+  .latest-order__total {
+    align-items: flex-start;
+  }
+  .account-pair,
+  .address-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .account-card,
+  .address-card {
+    padding: 20px;
+  }
+  /* Tabela de pedidos vira lista de cartões. */
+  .orders-table,
+  .orders-table tbody,
+  .orders-table tr,
+  .orders-table td {
+    display: block;
+  }
+  .orders-table {
+    border: 0;
+  }
+  .orders-table thead {
+    display: none;
+  }
+  .orders-table tr {
+    border: 1px solid var(--line-soft);
+    padding: 8px 16px;
+    margin-bottom: 12px;
+  }
+  .orders-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 0;
+    text-align: right;
+  }
+  .orders-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--text);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--ls-caps);
+    text-transform: uppercase;
+  }
+  .orders-table__count {
+    margin-left: 8px;
   }
 }

@@ -19,6 +19,7 @@ export function AccountPage() {
   return (
     <Dashboard
       user={user}
+      onUserChange={setUser}
       onLogout={async () => {
         await authService.logout();
         location.href = routes.account();
