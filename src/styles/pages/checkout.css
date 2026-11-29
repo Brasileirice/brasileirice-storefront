@@ -20,7 +20,7 @@
   height: 44px;
   border: 1px solid var(--line);
   padding: 0 12px;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .checkout-grid {
   display: grid;
@@ -29,8 +29,8 @@
   align-items: start;
 }
 .checkout-grid h3 {
-  font-size: 42px;
-  line-height: 48.3px;
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
   padding: 0 0 18px;
   border-bottom: 1px solid var(--line);
   margin: 0 0 22px;
@@ -49,18 +49,18 @@
 }
 .field label {
   display: block;
-  font-size: 12.6px;
-  font-weight: 700;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   color: #000;
-  line-height: 25.2px;
+  line-height: 1.8;
 }
 .field .required {
   color: red;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   text-decoration: none;
 }
 .field .optional {
-  font-weight: 600;
+  font-weight: var(--fw-medium);
   color: var(--text);
 }
 .field input,
@@ -71,8 +71,8 @@
   border: 1px solid var(--line);
   background: #fff;
   padding: 8px 12px;
-  font-size: 16px;
-  font-weight: 400;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
   color: #475569;
   border-radius: 0;
   outline: none;
@@ -103,17 +103,16 @@
   border-color: #e2401c;
 }
 .field .field-hint {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   color: #6b7280;
 }
 .ship-different {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--ff-body);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   color: var(--text);
   text-transform: none;
   cursor: pointer;
@@ -152,11 +151,11 @@
   text-align: left;
   padding: 14px 12px 14px 0;
   border-bottom: 1px solid var(--line);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   vertical-align: top;
 }
 .review-table thead th {
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .review-table td:last-child,
 .review-table th:last-child {
@@ -164,11 +163,11 @@
   padding-right: 0;
 }
 .review-table .product-quantity {
-  font-weight: 400;
+  font-weight: var(--fw-regular);
   display: block;
 }
 .review-table .shipping-methods label {
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 .review-table .shipping-methods li {
   justify-content: flex-start;
@@ -188,7 +187,7 @@
   gap: 10px;
   padding: 14px 18px;
   color: #000;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   cursor: pointer;
 }
 .payment-methods input {
@@ -197,8 +196,8 @@
 .payment-methods .pm-desc {
   display: none;
   padding: 0 18px 16px 42px;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   color: #515151;
 }
 .payment-methods li.is-active .pm-desc {
@@ -210,8 +209,8 @@
   gap: 4px;
 }
 .pm-badges span {
-  font-size: 9px;
-  font-weight: 700;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
   padding: 2px 4px;
   border-radius: 3px;
   background: #fff;
@@ -223,7 +222,7 @@
   gap: 8px;
   align-items: flex-start;
   padding: 18px 0;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   color: #000;
 }
 .terms input {
@@ -236,9 +235,9 @@
   border: 1px solid var(--ink);
   background: var(--ink);
   color: #fff;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 2px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
 }
 .place-order:hover {
@@ -246,8 +245,8 @@
   border-color: var(--gold-dark);
 }
 .privacy {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   margin-top: 14px;
 }
 
@@ -277,16 +276,16 @@
 .order-overview li {
   padding: 0 24px;
   border-right: 1px dashed #d3ced2;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: var(--ls-caps);
 }
 .order-overview li:last-child {
   border-right: 0;
 }
 .order-overview strong {
   display: block;
-  font-size: 15px;
+  font-size: var(--fs-base);
   text-transform: none;
   letter-spacing: 0;
   color: #000;
@@ -315,8 +314,8 @@
     grid-column: 1 / -1;
   }
   .checkout-grid h3 {
-    font-size: 32px;
-    line-height: 1.2;
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-tight);
   }
   .order-review h3 {
     padding: 30px 18px 18px;

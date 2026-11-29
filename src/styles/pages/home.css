@@ -103,9 +103,9 @@
 }
 .image-box p {
   font-family: var(--ff-head);
-  font-weight: 200;
-  font-size: 30px;
-  line-height: 38px;
+  font-weight: var(--fw-light);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
   color: #fff;
   margin: 22px 0 50px;
 }

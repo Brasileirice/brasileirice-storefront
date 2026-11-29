@@ -68,18 +68,19 @@
 }
 
 .summary .product_title {
-  font-size: 20px;
-  line-height: 24px;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
   margin: 0 0 8px;
 }
 .summary .price {
-  font-size: 21px;
-  line-height: 1.1;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
   margin: 0 0 6px;
   display: inline-block;
+  font-weight: var(--fw-semibold);
 }
 .summary .shipping-text {
-  font-size: 14px;
+  font-size: var(--fs-sm);
   margin-left: 4px;
 }
 .summary .short-description {
@@ -100,19 +101,20 @@
 }
 .variations__label {
   display: block;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #000;
   margin-bottom: 6px;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 .reset-variations {
   display: inline-block;
   margin-top: 8px;
-  font-size: 10.5px;
-  font-weight: 400;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   text-transform: uppercase;
   color: var(--ink);
   visibility: hidden;
+  letter-spacing: var(--ls-caps);
 }
 .reset-variations.is-visible {
   visibility: visible;
@@ -127,7 +129,7 @@
   margin: 0 0 16px;
 }
 .stock-line strong {
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .in-stock {
   color: var(--green);
@@ -143,10 +145,10 @@
   margin-bottom: 30px;
 }
 .single-add {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: capitalize;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
   padding: 10px 20px;
   border: 1px solid var(--ink);
   color: var(--ink);
@@ -166,8 +168,8 @@
   display: none;
   margin: -14px 0 24px;
   padding: 10px 14px;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   background: #fbf6e9;
   border-left: 3px solid var(--gold);
   color: #6b5a2e;
@@ -189,8 +191,8 @@
   border: 0;
   background: none;
   padding: 12px 18px;
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
   color: #515151;
   position: relative;
   opacity: 0.7;
@@ -215,10 +217,9 @@
   display: block;
 }
 .tabs__panel .description {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  line-height: 1.6;
-  font-weight: 400;
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-regular);
   color: #64625f;
   background: #fbfaf4;
   padding: 4px 0;
@@ -231,7 +232,7 @@
   margin: 1.6em 0 0;
 }
 .tabs__panel .description strong {
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .shop-attributes {
   width: 100%;
@@ -246,14 +247,13 @@
 .shop-attributes th {
   width: 150px;
   color: #000;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .shop-attributes td {
-  font-style: italic;
-  font-weight: 500;
+  font-weight: var(--fw-regular);
 }
 .reviews h3 {
-  font-size: 24px;
+  font-size: var(--fs-xl);
   margin-bottom: 10px;
 }
 .reviews form {
@@ -264,8 +264,8 @@
 }
 .reviews label {
   color: #000;
-  font-size: 12.6px;
-  font-weight: 700;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
 }
 .stars {
   display: inline-flex;
@@ -348,7 +348,7 @@
   top: 22px;
   left: 24px;
   color: #fff;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   opacity: 0.8;
 }
 @keyframes fadeIn {

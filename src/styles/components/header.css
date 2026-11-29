@@ -10,11 +10,10 @@
 }
 .topbar p {
   margin: 0;
-  font-family: var(--ff-bar);
-  font-weight: 400;
-  font-size: 14px;
-  letter-spacing: 2.2px;
-  line-height: 14px;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-caps);
+  line-height: 1;
   color: var(--ink); /* branco sobre dourado ficava em 2.4:1 */
   text-transform: uppercase;
 }
@@ -67,10 +66,9 @@
   font-size: 24px;
 }
 .header-action__label {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   line-height: 1;
-  letter-spacing: 0.3px;
   white-space: nowrap;
 }
 .header-action__badge {
@@ -84,8 +82,8 @@
   border-radius: 9px;
   background: var(--ink);
   color: #fff;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
   line-height: 14px;
   text-align: center;
   box-sizing: border-box;
@@ -107,12 +105,10 @@
 }
 .main-nav a {
   display: block;
-  font-family: var(--ff-nav);
-  font-weight: 100;
-  font-size: 16px;
-  line-height: 16px;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-sm);
+  line-height: 1;
   color: var(--ink);
-  letter-spacing: 0.2px;
 }
 .main-nav a:hover,
 .main-nav a.is-current {
@@ -148,9 +144,8 @@
   display: block;
   padding: 14px 24px;
   border-bottom: 1px solid #f0f0f0;
-  font-family: var(--ff-nav);
-  font-weight: 300;
-  font-size: 15px;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-base);
   color: var(--ink);
 }
 @keyframes slideDown {
@@ -196,11 +191,5 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-}
-
-@media (max-width: 767px) {
-  .topbar p {
-    font-size: 14px;
   }
 }

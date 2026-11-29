@@ -60,9 +60,9 @@ body.drawer-open .drawer {
 }
 .drawer__title {
   text-align: center;
-  font-size: 22px;
-  line-height: 28px;
-  font-weight: 600;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-semibold);
   color: var(--drawer-ink);
 }
 .drawer__count {
@@ -70,8 +70,8 @@ body.drawer-open .drawer {
   padding: 0 8px;
   border-radius: 4px;
   background: #eaeff3;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
   text-align: center;
 }
 .drawer__body {
@@ -82,7 +82,7 @@ body.drawer-open .drawer {
   padding: 60px 30px;
   text-align: center;
   color: #555;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .drawer__empty svg {
   font-size: 54px;
@@ -109,11 +109,11 @@ body.drawer-open .drawer {
   border-radius: 5px;
 }
 .drawer-item__name {
-  font-size: 16px;
-  line-height: 20px;
+  font-size: var(--fs-base);
+  line-height: 1.3;
   color: var(--drawer-ink);
   display: block;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 .drawer-item__name:hover {
   color: var(--gold-dark);
@@ -122,7 +122,7 @@ body.drawer-open .drawer {
   display: block;
   margin-top: 8px;
   color: #000;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   line-height: 18px;
 }
 .drawer-item__remove {
@@ -130,10 +130,10 @@ body.drawer-open .drawer {
   border: 0;
   background: none;
   padding: 4px 0;
-  font-size: 12px;
-  font-weight: 400;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   color: #000;
-  letter-spacing: 2px;
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
 }
 .drawer-item__remove:hover {
@@ -151,7 +151,7 @@ body.drawer-open .drawer {
   border: 0;
   background: #fff;
   color: #222;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -167,7 +167,7 @@ body.drawer-open .drawer {
   border-bottom: 1px solid var(--drawer-line);
   text-align: center;
   color: #333;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   padding: 0 2px;
   appearance: textfield;
   -moz-appearance: textfield;
@@ -190,8 +190,8 @@ body.drawer-open .drawer {
   border: 0;
   background: #fff;
   color: #000;
-  font-weight: 400;
-  font-size: 14px;
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-sm);
 }
 .coupon-toggle svg {
   font-size: 25px;
@@ -213,21 +213,22 @@ body.drawer-open .drawer {
   height: 40px;
   border: 1px solid var(--drawer-line);
   padding: 0 12px;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .coupon-form button {
   border: 0;
   background: var(--ink);
   color: #fff;
   padding: 0 16px;
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
+  font-weight: var(--fw-semibold);
 }
 .coupon-msg {
   padding: 0 20px 10px;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   color: #b45309;
   display: none;
 }
@@ -243,22 +244,22 @@ body.drawer-open .drawer {
   align-items: center;
   padding: 10px 20px;
   border-bottom: 1px solid var(--drawer-line);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   color: #000;
-  line-height: 24px;
-  font-weight: 500;
+  line-height: var(--lh-body);
+  font-weight: var(--fw-medium);
 }
 .totals__row span:first-child {
-  font-size: 16px;
+  font-size: var(--fs-sm);
 }
 .totals__row--total strong {
-  font-weight: 700;
-  font-size: 16px;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-base);
 }
 .totals__row small {
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   color: #6b7280;
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 .drawer__checkout {
   padding: 16px 20px 6px;
@@ -271,9 +272,11 @@ body.drawer-open .drawer {
   height: 48px;
   background: var(--ink);
   color: #fff;
-  font-size: 18px;
-  font-weight: 500;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
   transition: background 0.25s;
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
 }
 .drawer__checkout a:not(.drawer__cartlink):hover {
   background: var(--gold-dark);
@@ -283,10 +286,10 @@ body.drawer-open .drawer {
   display: block;
   text-align: center;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   text-decoration: underline;
   color: #374151;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .drawer__cartlink:hover {
   color: var(--gold-dark);

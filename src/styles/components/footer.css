@@ -35,20 +35,18 @@
 }
 .footer-col h3 {
   font-family: var(--ff-head);
-  font-weight: 300;
-  font-size: 20px;
-  line-height: 23px;
+  font-weight: var(--fw-light);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
   color: #858585;
-  text-transform: capitalize;
   margin: 10px 0 10px;
 }
 .footer-menu a {
   display: block;
   padding: 8px 15px 8px 0;
-  font-family: var(--ff-footer);
-  font-weight: 100;
-  font-size: 14px;
-  line-height: 14px;
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
   color: var(--muted);
 }
 .footer-menu a:hover {
@@ -59,9 +57,9 @@
   gap: 5px;
   align-items: flex-start;
   margin-bottom: 14px;
-  font-family: var(--ff-footer);
-  font-weight: 100;
+  font-weight: var(--fw-regular);
   color: var(--muted);
+  font-size: var(--fs-sm);
 }
 .footer-contact a {
   color: var(--muted);
@@ -84,11 +82,10 @@
 }
 .footer-bar p {
   margin: 0;
-  font-family: var(--ff-bar);
-  font-weight: 300;
-  font-size: 12.77px;
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-xs);
   color: #c7c7c7;
-  line-height: 23px;
+  line-height: var(--lh-body);
 }
 
 @media (max-width: 1240px) {

@@ -11,8 +11,6 @@
   justify-content: space-between;
 }
 .about-intro h2 {
-  font-size: 39px;
-  line-height: 44.85px;
   margin: 0;
 }
 .about-intro h6 {
@@ -68,7 +66,7 @@
   max-width: 452px;
 }
 .about-summer strong {
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   display: block;
   margin-bottom: 28px;
 }
@@ -89,8 +87,8 @@
 }
 .contact-intro > .container > h6 {
   text-align: center;
-  font-size: 23px;
-  line-height: 28.75px;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
   color: #000;
   margin-bottom: 96px;
 }
@@ -111,8 +109,8 @@
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.02);
   padding: 10px 12px;
-  font-size: 16px;
-  font-weight: 400;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
   color: #000;
   line-height: 24px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -132,8 +130,8 @@
 }
 .contact-form .field-error {
   color: #dc2626;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   margin-top: 4px;
   display: none;
 }
@@ -151,9 +149,9 @@
   color: #fff;
   border-radius: 6px;
   padding: 10px 14px;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 2px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   line-height: 24px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -168,7 +166,7 @@
   border-radius: 6px;
   background: #ecfdf5;
   color: #065f46;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .form-success.is-visible {
   display: block;
@@ -190,10 +188,9 @@
 .info-grid p,
 .contact-address p {
   margin: 0;
-  font-family: Arial, sans-serif;
-  font-size: 15px;
+  font-size: var(--fs-base);
   color: #000;
-  font-weight: 600;
+  font-weight: var(--fw-medium);
 }
 .contact-address {
   border-top: 1px solid var(--line);
@@ -208,8 +205,6 @@
 }
 .contact-social h6 {
   margin: 0 12px 0 0;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
   color: var(--text);
 }
 .contact-social a {
@@ -244,8 +239,8 @@
   display: block;
 }
 .icon-box h3 {
-  font-size: 31px;
-  line-height: 43.4px;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
   margin: 0 0 10px;
 }
 .icon-box p {
@@ -258,15 +253,15 @@
   padding-bottom: 80px;
 }
 .policy__title {
-  font-size: 42px;
-  line-height: 1.15;
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
   margin-bottom: 52px;
 }
 .policy p {
   margin-bottom: 1.6em;
 }
 .policy strong {
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   display: inline-block;
   margin-top: 2em;
 }
@@ -279,7 +274,7 @@
 
 @media (max-width: 921px) {
   .policy__title {
-    font-size: 34px;
+    font-size: var(--fs-2xl);
   }
   .contact-grid {
     grid-template-columns: 1fr;

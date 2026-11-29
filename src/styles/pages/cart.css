@@ -15,7 +15,7 @@
   background: #fbfbfb;
 }
 .shop-table th {
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   padding: 9.8px 14px;
   color: var(--text);
 }
@@ -39,7 +39,7 @@
 }
 .shop-table .product-name a {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .shop-table .product-name a:hover {
   color: var(--gold-dark);
@@ -57,7 +57,7 @@
   color: #767676;
   border: 0;
   background: none;
-  font-weight: 400;
+  font-weight: var(--fw-regular);
 }
 .remove::after {
   content: '';
@@ -84,8 +84,8 @@
   height: 51px;
   border: 1px solid var(--line);
   padding: 8px 12px;
-  font-size: 16px;
-  font-weight: 400;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
   color: #475569;
 }
 .cart-bottom {
@@ -114,15 +114,15 @@
 .totals-table th {
   width: 40%;
   text-align: left;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   padding: 9.8px 14px;
   vertical-align: top;
   color: var(--text);
-  line-height: 21px;
+  line-height: 1.3;
 }
 .totals-table td {
   padding: 9.8px 14px;
-  line-height: 21px;
+  line-height: 1.3;
 }
 .totals-table tr + tr th,
 .totals-table tr + tr td {
@@ -136,8 +136,8 @@
 }
 .shipping-methods label {
   color: #000;
-  font-weight: 500;
-  line-height: 20px;
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
   cursor: pointer;
 }
 .shipping-methods input {
@@ -160,7 +160,7 @@
   height: 40px;
   border: 1px solid var(--line);
   padding: 0 10px;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   min-width: 0;
 }
 .shipping-calc button {
@@ -168,9 +168,10 @@
   background: var(--ink);
   color: #fff;
   padding: 0 14px;
-  font-size: 11px;
-  letter-spacing: 1.5px;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
+  font-weight: var(--fw-semibold);
 }
 .checkout-btn {
   display: block;
@@ -178,11 +179,11 @@
   text-align: center;
   margin-top: 20px;
   padding: 15.4px;
-  font-size: 15.4px;
-  font-weight: 500;
-  letter-spacing: 2px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
-  line-height: 27.72px;
+  line-height: 28px;
   border: 1px solid var(--ink);
   color: var(--ink);
   background: transparent;
@@ -212,7 +213,7 @@
   }
   .shop-table td::before {
     content: attr(data-title);
-    font-weight: 700;
+    font-weight: var(--fw-semibold);
     text-align: left;
   }
   .shop-table td.product-remove,

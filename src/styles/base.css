@@ -11,9 +11,9 @@ html {
 body {
   margin: 0;
   font-family: var(--ff-body);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.65;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
   color: var(--text);
   background: #fff;
   -webkit-font-smoothing: antialiased;
@@ -60,31 +60,30 @@ h4,
 h5,
 h6 {
   font-family: var(--ff-head);
-  font-weight: 300;
+  font-weight: var(--fw-light);
   color: var(--black);
-  text-transform: capitalize;
   margin: 0 0 20px;
-  line-height: 1.15;
+  line-height: var(--lh-tight);
 }
 h1 {
-  font-size: 75px;
-  line-height: 1.2;
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
 }
 h2 {
-  font-size: 42px;
+  font-size: var(--fs-3xl);
 }
 h3 {
-  font-size: 30px;
+  font-size: var(--fs-2xl);
 }
 h5 {
-  font-size: 20px;
-  line-height: 1.2;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
 }
 h6 {
   font-family: var(--ff-body);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   line-height: 1.25;
 }
@@ -155,11 +154,11 @@ h6 {
 
 @media (max-width: 921px) {
   h1 {
-    font-size: 68.4px;
-    line-height: 1.2;
+    font-size: var(--fs-3xl);
+    line-height: var(--lh-tight);
   }
   h2 {
-    font-size: 34px;
+    font-size: var(--fs-2xl);
   }
   .two-col {
     grid-template-columns: 1fr;

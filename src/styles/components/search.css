@@ -16,8 +16,8 @@
   border: 1px solid var(--line-soft);
   border-radius: 999px;
   background: #f7f6f3;
-  font-size: 16px; /* abaixo de 16px o iOS dá zoom ao focar */
-  font-weight: 400;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
   color: var(--ink);
   outline: none;
   -webkit-appearance: none;
@@ -96,7 +96,7 @@
   padding: 8px 12px;
   border-bottom: 1px solid #f1f1f1;
   color: #222;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .search-suggestions a:last-child {
   border-bottom: 0;
@@ -114,25 +114,26 @@
 .search-suggestions mark {
   background: none;
   color: var(--gold-dark);
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .search-suggestions .s-price {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--text);
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .search-suggestions .s-empty {
   padding: 14px;
   color: #666;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .search-suggestions .s-all {
   display: block;
   text-align: center;
   color: var(--ink);
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
+  font-weight: var(--fw-semibold);
 }
 
 @media (max-width: 1024px) {

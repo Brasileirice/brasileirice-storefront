@@ -16,11 +16,30 @@
   --drawer-line: #e5e7eb;
   --drawer-ink: #1f2937;
 
+  /* ---------- Tipografia ----------
+     Duas famílias: Bellota só em títulos de página e de seção; Montserrat no resto.
+     Use apenas os tamanhos e pesos abaixo, para o site não voltar a ter 17 tamanhos. */
   --ff-body: 'Montserrat', sans-serif;
-  --ff-head: 'Bellota Text', display, sans-serif;
-  --ff-nav: 'Be Vietnam Pro', sans-serif;
-  --ff-bar: 'Roboto', sans-serif;
-  --ff-footer: Verdana, Geneva, sans-serif;
+  --ff-head: 'Bellota Text', sans-serif;
+
+  --fs-2xs: 10px; /* só contadores e selos pequenos */
+  --fs-xs: 12px; /* legendas, tamanhos (P, M, G), botões em maiúsculas */
+  --fs-sm: 14px; /* textos secundários, menu, rodapé, card de produto */
+  --fs-base: 16px; /* corpo e descrições */
+  --fs-lg: 20px; /* títulos do rodapé, subtítulos */
+  --fs-xl: 24px; /* preço do produto, títulos de bloco */
+  --fs-2xl: 32px; /* título do produto; títulos de seção no celular */
+  --fs-3xl: 40px; /* títulos de seção; títulos de banner no celular */
+  --fs-display: 56px; /* títulos de banner */
+
+  --fw-light: 300; /* títulos em Bellota */
+  --fw-regular: 400; /* corpo */
+  --fw-medium: 500; /* interface e rótulos */
+  --fw-semibold: 600; /* preços, destaques, botões */
+
+  --lh-tight: 1.2;
+  --lh-body: 1.6;
+  --ls-caps: 0.12em; /* espaçamento de todo texto em maiúsculas */
 
   --container: 1240px;
 }

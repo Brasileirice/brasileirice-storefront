@@ -11,9 +11,9 @@
   position: absolute;
   left: 20px;
   top: 14px;
-  font-weight: 700;
+  font-weight: var(--fw-regular);
   color: var(--ink);
-  font-family: Georgia, serif;
+  font-family: var(--ff-head);
 }
 
 .notice {
@@ -23,7 +23,7 @@
   background: #f7f6f7;
   border-top: 3px solid var(--ink);
   color: #515151;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .notice::before {
   content: '';
@@ -50,7 +50,7 @@
 }
 .notice a {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 .notice a:hover {
   color: var(--gold-dark);

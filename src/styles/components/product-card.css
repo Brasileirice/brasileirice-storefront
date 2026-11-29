@@ -76,12 +76,11 @@
   color: #fff;
 }
 .product-card__title {
-  font-family: var(--ff-head);
-  font-weight: 300;
-  font-size: 14px;
-  line-height: 16.1px;
+  font-family: var(--ff-body); /* é um h2, que herdaria a Bellota */
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
   color: var(--black);
-  text-transform: capitalize;
   margin: 15px 0 7px;
 }
 .product-card__title a {
@@ -91,16 +90,17 @@
   color: var(--gold-dark);
 }
 .price {
-  font-size: 12.6px;
-  font-weight: 700;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   color: var(--text);
   margin-bottom: 6.3px;
   display: block;
 }
 .price--unavailable {
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: var(--ls-caps);
+  font-size: var(--fs-xs);
 }
 .price .amount {
   white-space: nowrap;
@@ -128,10 +128,9 @@
   min-width: 36px;
   min-height: 36px;
   padding: 5px 10px;
-  font-family: var(--ff-body);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 15.6px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: 1;
   color: var(--text);
   background: #fff;
   border: 1px solid var(--swatch-line);
