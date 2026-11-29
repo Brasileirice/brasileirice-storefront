@@ -123,11 +123,37 @@ function RegisterForm({ onEnter }: Props) {
   );
 }
 
+/**
+ * Só em desenvolvimento: entra com uma conta já preenchida (endereços e pedidos).
+ * O import dinâmico fica atrás de `import.meta.env.DEV`, então some do build de produção.
+ */
+function DemoAccountNotice({ onEnter }: Props) {
+  const enter = async () => {
+    const [{ loadDemoAccount }, { browserStore }] = await Promise.all([
+      import('@/services/local/demo'),
+      import('@/services/storage'),
+    ]);
+    onEnter(loadDemoAccount(browserStore));
+  };
+  return (
+    <Notice>
+      <strong>Ambiente de desenvolvimento.</strong> Para ver o perfil preenchido, entre com a conta
+      de exemplo (substitui os pedidos e endereços salvos neste navegador).{' '}
+      <button type="button" class="link-btn" onClick={() => void enter()}>
+        Entrar com conta de exemplo
+      </button>
+    </Notice>
+  );
+}
+
 export function AuthForms({ onEnter }: Props) {
   return (
-    <div class="account-grid">
-      <LoginForm onEnter={onEnter} />
-      <RegisterForm onEnter={onEnter} />
-    </div>
+    <>
+      {import.meta.env.DEV && <DemoAccountNotice onEnter={onEnter} />}
+      <div class="account-grid">
+        <LoginForm onEnter={onEnter} />
+        <RegisterForm onEnter={onEnter} />
+      </div>
+    </>
   );
 }
