@@ -1,10 +1,11 @@
 /* A animação de entrada só esconde conteúdo quando há JavaScript. */
+/* O escalonamento entre vizinhos vem de observeReveal (lib/dom.ts). */
 .js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
 }
 .js .reveal.is-in {
   opacity: 1;

@@ -56,6 +56,7 @@
   align-items: center;
   justify-content: center;
   font-size: 17px;
+  transition: scale var(--dur-fast) var(--ease-out);
 }
 .search button::before {
   content: '';
@@ -125,6 +126,37 @@
   padding: 14px;
   color: #666;
   font-weight: var(--fw-medium);
+}
+/* Esqueleto de carregamento: blocos cinza com um brilho passando. */
+.s-skeleton__row {
+  display: grid;
+  grid-template-columns: 44px 1fr 56px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+}
+.s-skeleton__thumb,
+.s-skeleton__line,
+.s-skeleton__price {
+  display: block;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eeeae3 25%, #f8f6f2 50%, #eeeae3 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+.s-skeleton__thumb {
+  height: 60px;
+}
+.s-skeleton__line {
+  height: 12px;
+  width: 70%;
+}
+.s-skeleton__price {
+  height: 12px;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
 }
 .search-suggestions .s-all {
   display: block;

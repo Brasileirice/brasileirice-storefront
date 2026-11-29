@@ -224,6 +224,7 @@ body.drawer-open .drawer {
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   font-weight: var(--fw-semibold);
+  transition: scale var(--dur-fast) var(--ease-out);
 }
 .coupon-msg {
   padding: 0 20px 10px;
@@ -274,7 +275,9 @@ body.drawer-open .drawer {
   color: #fff;
   font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
-  transition: background 0.25s;
+  transition:
+    background 0.25s,
+    scale var(--dur-fast) var(--ease-out);
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
 }

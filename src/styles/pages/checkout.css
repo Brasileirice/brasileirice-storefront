@@ -239,6 +239,7 @@
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
+  transition: scale var(--dur-fast) var(--ease-out);
 }
 .place-order:hover {
   background: var(--gold-dark);

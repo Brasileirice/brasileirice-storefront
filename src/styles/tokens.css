@@ -42,5 +42,13 @@
   --lh-body: 1.6;
   --ls-caps: 0.12em; /* espaçamento de todo texto em maiúsculas */
 
+  /* ---------- Movimento ----------
+     Micro-interações em 150–250ms; entradas em até 400ms. Com "reduzir movimento"
+     ligado no sistema, animations.css desliga tudo. */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
   --container: 1240px;
 }

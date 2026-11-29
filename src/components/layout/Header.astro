@@ -28,7 +28,7 @@ const menu = (await getCatalog()).categories.filter((category) => category.showI
       </a>
       <SearchBox id="search-desktop" client:idle />
       <HeaderActions>
-        <CartCount class="header-action__badge" describe client:only="preact" />
+        <CartCount class="header-action__badge" describe bump client:only="preact" />
       </HeaderActions>
     </div>
     <div class="header-divider"></div>
@@ -70,7 +70,7 @@ const menu = (await getCatalog()).categories.filter((category) => category.showI
         <Image src={logo} alt={STORE.name} width={312} loading="eager" />
       </a>
       <HeaderActions>
-        <CartCount class="header-action__badge" describe client:only="preact" />
+        <CartCount class="header-action__badge" describe bump client:only="preact" />
       </HeaderActions>
     </div>
     <nav class="mobile-menu" id="mobile-menu" aria-label="Categorias">

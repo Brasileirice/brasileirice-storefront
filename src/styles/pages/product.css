@@ -155,7 +155,8 @@
   background: transparent;
   transition:
     background 0.25s,
-    color 0.25s;
+    color 0.25s,
+    scale var(--dur-fast) var(--ease-out);
 }
 .single-add:hover {
   background: var(--ink);

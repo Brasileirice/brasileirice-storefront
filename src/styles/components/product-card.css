@@ -57,7 +57,8 @@
     opacity 0.25s,
     transform 0.25s,
     background 0.2s,
-    color 0.2s;
+    color 0.2s,
+    scale var(--dur-fast) var(--ease-out);
 }
 .product-card:hover .product-card__quick,
 .product-card__quick:focus-visible {

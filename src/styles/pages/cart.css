@@ -172,6 +172,7 @@
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   font-weight: var(--fw-semibold);
+  transition: scale var(--dur-fast) var(--ease-out);
 }
 .checkout-btn {
   display: block;
@@ -187,6 +188,7 @@
   border: 1px solid var(--ink);
   color: var(--ink);
   background: transparent;
+  transition: scale var(--dur-fast) var(--ease-out);
 }
 .checkout-btn:hover {
   background: var(--ink);

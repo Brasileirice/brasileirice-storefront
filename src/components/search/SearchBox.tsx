@@ -13,12 +13,23 @@ const MAX_SUGGESTIONS = 6;
 /** Montado só quando há o que sugerir, para o catálogo ser baixado sob demanda. */
 function Suggestions({ term, active }: { term: string; active: number }) {
   const state = useStore($catalog);
-  if (state.status !== 'ready') {
+  if (state.status === 'loading') {
+    /* Linhas no formato das sugestões enquanto o catálogo chega. */
     return (
-      <div class="s-empty">
-        {state.status === 'loading' ? 'Buscando…' : 'Busca indisponível no momento'}
+      <div class="s-skeleton" aria-busy="true">
+        <span class="screen-reader-text">Buscando…</span>
+        {[0, 1, 2].map((row) => (
+          <div key={row} class="s-skeleton__row" aria-hidden="true">
+            <span class="s-skeleton__thumb" />
+            <span class="s-skeleton__line" />
+            <span class="s-skeleton__price" />
+          </div>
+        ))}
       </div>
     );
+  }
+  if (state.status !== 'ready') {
+    return <div class="s-empty">Busca indisponível no momento</div>;
   }
 
   const { products, categories } = state.catalog;

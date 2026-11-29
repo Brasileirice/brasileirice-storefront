@@ -18,7 +18,8 @@
   transition:
     background-color 0.25s,
     color 0.25s,
-    border-color 0.25s;
+    border-color 0.25s,
+    scale var(--dur-fast) var(--ease-out);
 }
 .btn:hover {
   background: var(--ink);
@@ -55,4 +56,19 @@
 }
 .link-btn:hover {
   color: var(--gold-dark);
+}
+
+/* Botões afundam levemente enquanto pressionados. Usa a propriedade `scale`,
+   independente de `transform`, para não desmontar botões já posicionados com ele. */
+.btn:active,
+.place-order:active,
+.checkout-btn:active,
+.single-add:active,
+.drawer__checkout a:not(.drawer__cartlink):active,
+.contact-form button:active,
+.coupon-form button:active,
+.shipping-calc button:active,
+.product-card__quick:active,
+.search button:active {
+  scale: 0.96;
 }
