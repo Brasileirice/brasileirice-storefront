@@ -40,8 +40,8 @@
   position: absolute;
   top: 14px;
   right: 14px;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -63,6 +63,13 @@
 .product-card__quick:focus-visible {
   opacity: 1;
   transform: none;
+}
+/* Sem hover (celular), o botão ficava invisível mas clicável. */
+@media (hover: none) {
+  .product-card__quick {
+    opacity: 1;
+    transform: none;
+  }
 }
 .product-card__quick:hover {
   background: var(--ink);
@@ -113,7 +120,8 @@
   justify-content: flex-start;
 }
 .swatch {
-  min-width: 30px;
+  min-width: 36px;
+  min-height: 36px;
   padding: 5px 10px;
   font-family: var(--ff-body);
   font-size: 12px;
@@ -162,6 +170,7 @@
   }
   .swatch {
     padding: 4px 8px;
-    min-width: 26px;
+    min-width: 32px;
+    min-height: 32px;
   }
 }

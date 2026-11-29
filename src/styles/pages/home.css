@@ -49,21 +49,28 @@
 .slider__dots {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  padding: 9px 0 0;
-  height: 25px;
+  padding: 4px 0 0;
 }
 .slider__dots button {
-  width: 6px;
-  height: 6px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.slider__dots button::before {
+  content: '';
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: #000;
   opacity: 0.2;
   transition: opacity 0.2s;
 }
-.slider__dots button.is-active {
+.slider__dots button.is-active::before {
   opacity: 1;
 }
 
