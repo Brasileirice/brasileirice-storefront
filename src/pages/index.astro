@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import resortBackground from '@/assets/images/home/destaque-resort-fundo.png';
-import accessoriesBackground from '@/assets/images/home/destaque-acessorios-fundo.jpeg';
 import accessories from '@/assets/images/home/destaque-acessorios.jpg';
 import HeroSlider from '@/components/home/HeroSlider.astro';
 import { ProductGrid } from '@/components/product/ProductGrid';
 import { HERO_SLIDES, NEW_ARRIVALS } from '@/config/home';
+import { STORE } from '@/config/store';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { routes } from '@/lib/routes';
+import { whatsappUrl } from '@/lib/whatsapp';
 import { getProductsBySlug } from '@/server/catalog';
 import { backgroundImage } from '@/server/images';
 import { toSummary } from '@/server/summaries';
@@ -26,13 +27,33 @@ const newArrivals = (await getProductsBySlug(NEW_ARRIVALS)).map(toSummary);
     </div>
   </section>
 
-  <section class="feature-acessorios" style={await backgroundImage(accessoriesBackground)}>
-    <div class="container">
-      <div class="image-box reveal">
-        <Image src={accessories} alt="Acessórios Brasileirice" />
-        <p>Acessórios</p>
-        <a class="btn btn--light" href={routes.about()}>
-          Ver coleção
+  <section class="feature-acessorios" aria-labelledby="acessorios-title">
+    <div class="container feature-split">
+      <div class="feature-split__media reveal">
+        <Image
+          src={accessories}
+          alt="Modelo usando brinco dourado em forma de sol com búzio e pulseiras douradas"
+          widths={[400, 658]}
+          sizes="(max-width: 921px) 90vw, 420px"
+        />
+      </div>
+      <div class="feature-split__content reveal">
+        <h6>Complete o look</h6>
+        <h2 id="acessorios-title">Acessórios</h2>
+        <p>
+          Peças douradas inspiradas no sol e no mar, para levar o seu look da areia ao fim de tarde.
+        </p>
+        <!-- Ainda não há acessórios no catálogo: o atendimento é pelo WhatsApp. -->
+        <a
+          class="btn btn--solid"
+          href={whatsappUrl(
+            STORE.whatsapp.number,
+            'Olá! Quero conhecer os acessórios da Brasileirice.',
+          )}
+          target="_blank"
+          rel="noopener"
+        >
+          Ver acessórios no WhatsApp
         </a>
       </div>
     </div>
