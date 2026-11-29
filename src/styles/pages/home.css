@@ -83,28 +83,6 @@
   margin-bottom: 41px;
 }
 
-.cta .container {
-  display: flex;
-  justify-content: flex-end;
-}
-.cta-box {
-  width: 600px;
-  max-width: 100%;
-  color: #fff;
-}
-.cta-box h2 {
-  color: #fff;
-  margin: 0 0 10px;
-}
-.cta-box p {
-  color: #fff;
-  margin-bottom: 36px;
-}
-.cta-box h6 {
-  color: #fff;
-  margin: 0;
-}
-
 @media (max-width: 767px) {
   .slider__arrow {
     font-size: 18px;

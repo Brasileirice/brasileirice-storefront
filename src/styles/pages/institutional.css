@@ -34,23 +34,6 @@
 .about-quality h2 {
   margin-bottom: 29px;
 }
-.about-experience {
-  padding: 144px 24px 123px;
-  background-size: cover;
-  background-position: center;
-  color: #fff;
-}
-.about-experience h6,
-.about-experience h2,
-.about-experience p {
-  color: #fff;
-}
-.about-experience .inner {
-  max-width: 600px;
-}
-.about-experience h6 {
-  margin: 0 0 18px;
-}
 .about-summer {
   padding-top: 120px;
   padding-bottom: 120px;
@@ -69,17 +52,6 @@
   font-weight: var(--fw-semibold);
   display: block;
   margin-bottom: 28px;
-}
-.cta {
-  padding: 144px 24px;
-  background-size: cover;
-  background-position: center;
-}
-.cta .cta-box h6 {
-  margin-bottom: 0;
-}
-.cta .cta-box h2 {
-  margin-bottom: 10px;
 }
 
 .contact-intro {
@@ -283,9 +255,6 @@
   .about-summer .two-col {
     grid-template-columns: 1fr;
   }
-  .cta .container {
-    justify-content: center;
-  }
 }
 
 @media (max-width: 767px) {
@@ -295,10 +264,6 @@
   .contact-intro {
     padding-top: 60px;
     padding-bottom: 60px;
-  }
-  .about-experience,
-  .cta {
-    padding: 80px 24px;
   }
   .contact-intro > .container > h6 {
     margin-bottom: 40px;

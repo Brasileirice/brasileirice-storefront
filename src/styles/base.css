@@ -123,7 +123,7 @@ h6 {
 }
 /* Sobre fotos e fundos escuros o anel escuro some. */
 .slider :focus-visible,
-.cta :focus-visible,
+.feature--dark :focus-visible,
 .page-banner :focus-visible,
 .footer-bar :focus-visible,
 .fab-cart:focus-visible,
