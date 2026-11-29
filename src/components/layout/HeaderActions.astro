@@ -3,11 +3,22 @@ import { Icon } from '@/components/ui/Icon';
 import { routes } from '@/lib/routes';
 ---
 
+<!--
+  O rótulo vem antes no HTML para o leitor de tela dizer "Carrinho 2 itens"; o CSS mostra o
+  ícone em cima. No celular o rótulo fica só para leitores de tela.
+-->
 <div class="header-actions">
-  <a class="cart-icon" href={routes.cart()} data-open-drawer title="Ver seu carrinho de compras">
-    <slot />
+  <a class="header-action" href={routes.account()}>
+    <span class="header-action__label">Minha conta</span>
+    <span class="header-action__icon">
+      <Icon name="user" />
+    </span>
   </a>
-  <a class="account-icon" href={routes.account()} aria-label="Minha conta">
-    <Icon name="user" />
+  <a class="header-action" href={routes.cart()} data-open-drawer>
+    <span class="header-action__label">Carrinho</span>
+    <span class="header-action__icon">
+      <Icon name="bag" />
+      <slot />
+    </span>
   </a>
 </div>

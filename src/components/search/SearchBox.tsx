@@ -104,7 +104,8 @@ export function SearchBox({ id }: { id: string }) {
           id={id}
           type="search"
           name="s"
-          placeholder="Pesquisar produtos..."
+          placeholder="Buscar tops, calcinhas, maiôs…"
+          enterkeyhint="search"
           value={term}
           onInput={(event) => {
             setTerm(event.currentTarget.value);
