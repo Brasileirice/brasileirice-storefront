@@ -8,7 +8,7 @@ interface Props {
 }
 ---
 
-<section aria-label="Destaques">
+<section class="hero-slider" aria-label="Destaques" style="--slide-interval: 5000ms">
   <div class="slider">
     <div class="slider__track">
       {Astro.props.slides.map((slide, index) => (
@@ -62,10 +62,17 @@ interface Props {
       track.style.transform = `translateX(${-current * 100}%)`;
       dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
     };
-    const stop = () => window.clearInterval(timer);
+    /* `is-playing` liga a barra de progresso da bolinha ativa; tirar e pôr reinicia a barra. */
+    const section = slider.parentElement;
+    const stop = () => {
+      window.clearInterval(timer);
+      section?.classList.remove('is-playing');
+    };
     const play = () => {
       stop();
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      void section?.offsetWidth;
+      section?.classList.add('is-playing');
       timer = window.setInterval(() => go(current + 1), INTERVAL);
     };
     const jump = (index: number) => {

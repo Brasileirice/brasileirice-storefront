@@ -12,33 +12,36 @@
   line-height: 1;
   padding: 19px 32px;
   border: 1px solid var(--ink);
-  background: transparent;
   color: var(--ink);
   border-radius: 0;
+  /* O hover "pinta" o botão da esquerda para a direita com a cor de --btn-fill. */
+  --btn-fill: var(--ink);
+  background: linear-gradient(var(--btn-fill), var(--btn-fill)) no-repeat left / 0% 100%;
+  background-color: transparent;
   transition:
-    background-color 0.25s,
+    background-size 350ms var(--ease-out),
     color 0.25s,
     border-color 0.25s,
     scale var(--dur-fast) var(--ease-out);
 }
 .btn:hover {
-  background: var(--ink);
+  background-size: 100% 100%;
   color: #fff;
 }
 .btn--light {
   border-color: #fff;
   color: #fff;
+  --btn-fill: #fff;
 }
 .btn--light:hover {
-  background: #fff;
   color: var(--ink);
 }
 .btn--solid {
-  background: var(--ink);
+  background-color: var(--ink);
   color: #fff;
+  --btn-fill: var(--gold-dark);
 }
 .btn--solid:hover {
-  background: var(--gold-dark);
   border-color: var(--gold-dark);
   color: #fff;
 }

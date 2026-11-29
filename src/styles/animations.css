@@ -11,7 +11,97 @@
   opacity: 1;
   transform: none;
 }
+/* Entrada padrão de texto: sobe 16px e aparece. Só o estado inicial; o final é o natural. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+/* ---------- Seções editoriais (foto ao lado do texto) ----------
+   A foto se revela de baixo para cima enquanto assenta o zoom;
+   o texto entra em sequência: título pequeno, título, parágrafo, botão. */
+.js .feature-split__media.reveal {
+  opacity: 1;
+  transform: none;
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 800ms var(--ease-out);
+}
+.js .feature-split__media.reveal img {
+  scale: 1.12;
+  transition: scale 1200ms var(--ease-out);
+}
+.js .feature-split__media.reveal.is-in {
+  clip-path: inset(0);
+}
+.js .feature-split__media.reveal.is-in img {
+  scale: 1;
+}
+.js .feature-split__content.reveal {
+  opacity: 1;
+  transform: none;
+}
+.js .feature-split__content.reveal:not(.is-in) > * {
+  opacity: 0;
+}
+.js .feature-split__content.reveal.is-in > * {
+  animation: rise 500ms var(--ease-out) both;
+}
+.js .feature-split__content.reveal.is-in > :nth-child(2) {
+  animation-delay: 80ms;
+}
+.js .feature-split__content.reveal.is-in > :nth-child(3) {
+  animation-delay: 160ms;
+}
+.js .feature-split__content.reveal.is-in > :nth-child(n + 4) {
+  animation-delay: 240ms;
+}
+
+/* ---------- Topo de Sobre e Contato: anima ao carregar ---------- */
+.js .page-hero__text > * {
+  animation: rise 600ms var(--ease-out) both;
+}
+.js .page-hero__text > :nth-child(2) {
+  animation-delay: 80ms;
+}
+.js .page-hero__image {
+  animation: unveil 1000ms var(--ease-out) 150ms both;
+}
+@keyframes unveil {
+  from {
+    opacity: 0;
+    clip-path: inset(0 8%);
+  }
+}
+
+/* ---------- Gaveta do carrinho: itens entram em sequência ao abrir ---------- */
+body.drawer-open .drawer-item {
+  animation: rise 400ms var(--ease-out) both;
+  animation-delay: 150ms;
+}
+body.drawer-open .drawer-item:nth-child(2) {
+  animation-delay: 200ms;
+}
+body.drawer-open .drawer-item:nth-child(3) {
+  animation-delay: 250ms;
+}
+body.drawer-open .drawer-item:nth-child(n + 4) {
+  animation-delay: 300ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* Nada pode ficar escondido esperando uma animação que não vai rodar. */
+  .js .feature-split__media.reveal {
+    clip-path: none;
+  }
+  .js .feature-split__media.reveal img {
+    scale: 1;
+  }
+  .js .feature-split__content.reveal:not(.is-in) > * {
+    opacity: 1;
+  }
   .js .reveal {
     opacity: 1;
     transform: none;

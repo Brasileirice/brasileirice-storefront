@@ -8,7 +8,7 @@
 }
 .slider__track {
   display: flex;
-  transition: transform 0.5s ease;
+  transition: transform 700ms var(--ease-out);
   will-change: transform;
 }
 .slider__slide {
@@ -52,7 +52,8 @@
   padding: 4px 0 0;
 }
 .slider__dots button {
-  width: 24px;
+  position: relative;
+  min-width: 24px;
   height: 24px;
   padding: 0;
   border: 0;
@@ -61,19 +62,43 @@
   align-items: center;
   justify-content: center;
 }
-.slider__dots button::before {
+.slider__dots button::before,
+.slider__dots button::after {
   content: '';
-  width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 3px;
+}
+.slider__dots button::before {
+  width: 6px;
   background: #000;
   opacity: 0.2;
-  transition: opacity 0.2s;
+  transition:
+    width var(--dur-base) var(--ease-out),
+    opacity var(--dur-base);
+}
+/* A bolinha ativa vira uma barra que enche no tempo do autoplay. */
+.slider__dots button.is-active {
+  min-width: 40px;
 }
 .slider__dots button.is-active::before {
-  opacity: 1;
+  width: 28px;
 }
-
+.slider__dots button.is-active::after {
+  position: absolute;
+  left: 6px;
+  width: 28px;
+  background: #000;
+  transform-origin: left;
+}
+/* `is-playing` é posto pelo script do slider; `--slide-interval` acompanha o INTERVAL dele. */
+.is-playing .slider__dots button.is-active::after {
+  animation: dot-fill var(--slide-interval, 5s) linear both;
+}
+@keyframes dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
 .section-novidades {
   padding-top: 55px;
   padding-bottom: 85px;

@@ -22,7 +22,11 @@
   height: auto;
   transition:
     opacity 0.45s ease,
-    transform 0.6s ease;
+    scale 700ms var(--ease-out);
+}
+/* A foto aproxima de leve enquanto troca para a segunda imagem. */
+.product-card:hover .product-card__media img {
+  scale: 1.04;
 }
 .product-card__media .img-hover {
   position: absolute;
