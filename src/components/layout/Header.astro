@@ -17,8 +17,11 @@ const { currentCategory } = Astro.props;
 const menu = (await getCatalog()).categories.filter((category) => category.showInMenu);
 ---
 
-<div class="topbar">
+<div class="topbar" data-announcement={STORE.announcement}>
   <p>{STORE.announcement}</p>
+  <button type="button" class="topbar__close" aria-label="Fechar aviso">
+    <Icon name="close" />
+  </button>
 </div>
 <header class="site-header" id="masthead">
   <div class="header-desktop">
@@ -115,6 +118,22 @@ const menu = (await getCatalog()).categories.filter((category) => category.showI
 <SearchOverlay client:idle />
 
 <script>
+  /* Fechar a faixa do topo vale até o texto do aviso mudar. */
+  const topbar = document.querySelector<HTMLElement>('.topbar');
+  topbar?.querySelector('.topbar__close')?.addEventListener('click', () => {
+    try {
+      localStorage.setItem(
+        'brasileirice:v1:topbar-closed',
+        JSON.stringify(topbar.dataset.announcement ?? ''),
+      );
+    } catch {
+      /* Sem armazenamento: fecha só nesta visita. */
+    }
+    document.documentElement.classList.add('topbar-closed');
+    /* O botão some; o foco segue para o primeiro controle do topo. */
+    document.querySelector<HTMLElement>('.site-header a[href], .site-header button')?.focus();
+  });
+
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const menu = document.querySelector('#mobile-menu');
 

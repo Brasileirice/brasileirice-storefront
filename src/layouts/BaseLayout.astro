@@ -57,6 +57,18 @@ const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    <script is:inline define:vars={{ announcement: STORE.announcement }}>
+      /* A faixa do topo volta a aparecer quando o texto do aviso muda. */
+      try {
+        if (
+          localStorage.getItem('brasileirice:v1:topbar-closed') === JSON.stringify(announcement)
+        ) {
+          document.documentElement.classList.add('topbar-closed');
+        }
+      } catch {
+        /* Sem armazenamento: a faixa aparece normalmente. */
+      }
+    </script>
     <slot name="head" />
   </head>
   <body>
