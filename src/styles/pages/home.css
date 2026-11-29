@@ -112,13 +112,22 @@
   margin: 0 0 32px;
 }
 
+/* Resort: mesmo desenho de Acessórios, espelhado e em fundo escuro para alternar o ritmo. */
 .feature-resort {
-  margin-top: 99px;
-  padding: 144px 24px 136px;
-  background-size: cover;
-  background-position: center;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 80px 0;
 }
-.feature-resort .container,
+.feature-resort h2 {
+  color: #fff;
+}
+.feature-resort .feature-split__content h6 {
+  color: var(--gold);
+}
+.feature-split--reverse .feature-split__media {
+  order: 2;
+}
+
 .cta .container {
   display: flex;
   justify-content: flex-end;
@@ -140,21 +149,19 @@
   color: #fff;
   margin: 0;
 }
-.feature-resort .cta-box {
-  text-align: center;
-}
 
 @media (max-width: 921px) {
-  .feature-acessorios {
+  .feature-acessorios,
+  .feature-resort {
     padding: 56px 0;
+  }
+  .feature-split--reverse .feature-split__media {
+    order: 0;
   }
   .feature-split {
     grid-template-columns: minmax(0, 480px);
     gap: 32px;
     text-align: center;
-  }
-  .feature-resort .container {
-    justify-content: center;
   }
 }
 
@@ -166,9 +173,5 @@
   .section-novidades {
     padding-top: 40px;
     padding-bottom: 60px;
-  }
-  .feature-resort {
-    margin-top: 50px;
-    padding: 70px 24px;
   }
 }

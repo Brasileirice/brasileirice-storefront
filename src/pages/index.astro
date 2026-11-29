@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import resortBackground from '@/assets/images/home/destaque-resort-fundo.png';
+import resort from '@/assets/images/home/destaque-resort-fundo.png';
 import accessories from '@/assets/images/home/destaque-acessorios.jpg';
 import HeroSlider from '@/components/home/HeroSlider.astro';
 import { ProductGrid } from '@/components/product/ProductGrid';
@@ -10,7 +10,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { routes } from '@/lib/routes';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { getProductsBySlug } from '@/server/catalog';
-import { backgroundImage } from '@/server/images';
 import { toSummary } from '@/server/summaries';
 
 const newArrivals = (await getProductsBySlug(NEW_ARRIVALS)).map(toSummary);
@@ -59,13 +58,22 @@ const newArrivals = (await getProductsBySlug(NEW_ARRIVALS)).map(toSummary);
     </div>
   </section>
 
-  <section class="feature-resort" style={await backgroundImage(resortBackground)}>
-    <div class="container">
-      <div class="cta-box reveal">
-        <h2>Resortwear e Saídas</h2>
-        <p>Complete seu look praia e conheça Brasileirice Resort</p>
-        <a class="btn btn--light" href={routes.shop()}>
-          Ver agora
+  <section class="feature-resort" aria-labelledby="resort-title">
+    <div class="container feature-split feature-split--reverse">
+      <div class="feature-split__media reveal">
+        <Image
+          src={resort}
+          alt="Grupo de amigas na beira do mar usando saídas de praia brancas de crochê"
+          widths={[420, 840]}
+          sizes="(max-width: 921px) 90vw, 420px"
+        />
+      </div>
+      <div class="feature-split__content reveal">
+        <h6>Brasileirice Resort</h6>
+        <h2 id="resort-title">Resortwear e Saídas</h2>
+        <p>Complete seu look de praia com saídas e peças leves para ir da areia ao fim de tarde.</p>
+        <a class="btn btn--light" href={routes.category('saida-praia')}>
+          Ver saídas de praia
         </a>
       </div>
     </div>
