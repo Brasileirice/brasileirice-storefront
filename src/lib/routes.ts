@@ -13,7 +13,11 @@ export const routes = {
   product: (slug: string, query?: string) => withQuery(withBase(`produto/${slug}/`), query),
   cart: () => withBase('carrinho/'),
   checkout: (query?: string) => withQuery(withBase('checkout/'), query),
-  order: (number: string) => routes.checkout(new URLSearchParams({ pedido: number }).toString()),
+  /** `placed` marca a visita logo após finalizar, para mostrar a confirmação. */
+  order: (number: string, placed = false) =>
+    routes.checkout(
+      new URLSearchParams({ pedido: number, ...(placed ? { novo: '1' } : {}) }).toString(),
+    ),
   account: (tab?: string) => withQuery(withBase('minha-conta/'), tab && `aba=${tab}`),
   about: () => withBase('sobre/'),
   contact: () => withBase('contato/'),

@@ -10,7 +10,7 @@ import { routes } from '@/lib/routes';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { customerService, orderService } from '@/services';
 import type { SavedAddresses } from '@/services/contracts';
-import { OrderStatus } from './OrderStatus';
+import { OrderStatus } from '@/components/ui/OrderStatus';
 import { SectionHead } from './SectionHead';
 
 interface Props {

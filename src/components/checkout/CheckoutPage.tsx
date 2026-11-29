@@ -8,10 +8,10 @@ import { routes } from '@/lib/routes';
 import { orderService } from '@/services';
 import { $cart, clearCart } from '@/stores/cart';
 import { CheckoutForm } from './CheckoutForm';
-import { OrderConfirmation } from './OrderConfirmation';
+import { OrderDetails } from './OrderDetails';
 
-/** Confirmação de um pedido, em `?pedido=123456`. */
-function PlacedOrder({ number }: { number: string }) {
+/** Detalhes de um pedido, em `?pedido=123456` (com `&novo=1` logo após a compra). */
+function PlacedOrder({ number, justPlaced }: { number: string; justPlaced: boolean }) {
   const [order, setOrder] = useState<Order | null | undefined>(undefined);
   useEffect(() => {
     void orderService.find(number).then(setOrder);
@@ -19,9 +19,19 @@ function PlacedOrder({ number }: { number: string }) {
 
   return (
     <>
-      <PageTitle title={order ? 'Pedido recebido' : 'Checkout'} />
+      <PageTitle
+        title={justPlaced ? 'Pedido recebido' : 'Detalhes do pedido'}
+        trail={
+          justPlaced
+            ? undefined
+            : [
+                { label: 'Minha conta', href: routes.account() },
+                { label: 'Pedidos', href: routes.account('pedidos') },
+              ]
+        }
+      />
       <div class="container checkout-page">
-        {order && <OrderConfirmation order={order} />}
+        {order && <OrderDetails order={order} justPlaced={justPlaced} />}
         {order === null && <Notice>Pedido não encontrado.</Notice>}
       </div>
     </>
@@ -44,7 +54,7 @@ function Checkout() {
         onPlaced={(order) => {
           setPlaced(true);
           clearCart();
-          location.href = routes.order(order.number);
+          location.href = routes.order(order.number, true);
         }}
       />
     );
@@ -59,6 +69,11 @@ function Checkout() {
 }
 
 export function CheckoutPage() {
-  const number = currentQuery().get('pedido');
-  return number ? <PlacedOrder number={number} /> : <Checkout />;
+  const query = currentQuery();
+  const number = query.get('pedido');
+  return number ? (
+    <PlacedOrder number={number} justPlaced={query.get('novo') === '1'} />
+  ) : (
+    <Checkout />
+  );
 }

@@ -312,39 +312,6 @@
   margin-bottom: 0;
 }
 
-/* ---------- Status dos pedidos (cor sempre junto do texto) ---------- */
-.order-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  white-space: nowrap;
-  background: #f1f1f1;
-  color: #444;
-}
-.order-status::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.order-status--pending {
-  background: #fdf3e1;
-  color: #8a5a00;
-}
-.order-status--shipped {
-  background: #e8f0fb;
-  color: #1f4f96;
-}
-.order-status--done {
-  background: #e7f4ea;
-  color: #1e6b34;
-}
-
 /* ---------- Pedidos ---------- */
 .orders-table {
   width: 100%;

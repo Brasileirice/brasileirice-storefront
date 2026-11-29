@@ -251,48 +251,6 @@
   margin-top: 14px;
 }
 
-.order-done {
-  text-align: center;
-  padding: 40px 0 20px;
-}
-.order-done .check {
-  width: 70px;
-  height: 70px;
-  margin: 0 auto 18px;
-  border-radius: 50%;
-  background: #ecfdf5;
-  color: #059669;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 34px;
-}
-.order-overview {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0;
-  margin: 26px 0;
-}
-.order-overview li {
-  padding: 0 24px;
-  border-right: 1px dashed #d3ced2;
-  font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--ls-caps);
-}
-.order-overview li:last-child {
-  border-right: 0;
-}
-.order-overview strong {
-  display: block;
-  font-size: var(--fs-base);
-  text-transform: none;
-  letter-spacing: 0;
-  color: #000;
-  margin-top: 4px;
-}
-
 @media (max-width: 1240px) {
   .checkout-grid {
     grid-template-columns: 1.3fr 1fr;

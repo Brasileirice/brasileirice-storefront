@@ -39,6 +39,29 @@ export const orderTone = (status: string): OrderTone => {
   return 'neutral';
 };
 
+/** Etapas mostradas na linha do tempo do pedido. */
+export const ORDER_STEPS = ['Pedido recebido', 'Pagamento confirmado', 'Enviado', 'Entregue'];
+
+/**
+ * Índice da etapa em andamento (as anteriores estão concluídas); `ORDER_STEPS.length`
+ * quando tudo terminou e `null` para status fora do fluxo, como "Cancelado".
+ */
+export const orderStep = (status: string): number | null => {
+  const tone = orderTone(status);
+  if (tone === 'pending') return 1;
+  if (tone === 'shipped') return 3;
+  if (tone === 'done') return ORDER_STEPS.length;
+  return null;
+};
+
+/** Separa "Nome - Variação" (formato de `itemTitle`) para exibir em duas linhas. */
+export const splitItemTitle = (title: string) => {
+  const at = title.lastIndexOf(' - ');
+  return at > 0
+    ? { name: title.slice(0, at), variation: title.slice(at + 3) }
+    : { name: title, variation: '' };
+};
+
 export const itemCount = (order: Pick<Order, 'items'>) =>
   order.items.reduce((total, item) => total + item.quantity, 0);
 

@@ -5,7 +5,7 @@ import { formatDate } from '@/lib/date';
 import { formatMoney } from '@/lib/money';
 import { routes } from '@/lib/routes';
 import { orderService } from '@/services';
-import { OrderStatus } from './OrderStatus';
+import { OrderStatus } from '@/components/ui/OrderStatus';
 import { SectionHead } from './SectionHead';
 
 export function OrdersTab() {

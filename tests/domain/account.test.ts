@@ -7,7 +7,7 @@ import {
   validateProfile,
 } from '@/domain/account/account';
 import { emptyAddress, validateAddress } from '@/domain/checkout/form';
-import { itemCountLabel, orderTone } from '@/domain/order/order';
+import { itemCountLabel, orderStep, orderTone, splitItemTitle } from '@/domain/order/order';
 
 const user = { email: 'maria.silva@example.com', since: '2026-01-01T00:00:00.000Z' };
 const profile = { ...emptyProfile(), firstName: 'Maria', lastName: 'Silva' };
@@ -69,5 +69,17 @@ describe('conta', () => {
     expect(orderTone('Cancelado')).toBe('neutral');
     const order = { items: [{ title: 'a', quantity: 2, unitPrice: 1, total: 2 }] };
     expect(itemCountLabel(order)).toBe('2 itens');
+  });
+
+  it('posiciona o pedido na linha do tempo e separa nome e variação', () => {
+    expect(orderStep('Aguardando pagamento')).toBe(1);
+    expect(orderStep('Enviado')).toBe(3);
+    expect(orderStep('Entregue')).toBe(4);
+    expect(orderStep('Cancelado')).toBeNull();
+    expect(splitItemTitle('Top Anitta - Azul, P')).toEqual({
+      name: 'Top Anitta',
+      variation: 'Azul, P',
+    });
+    expect(splitItemTitle('Saída de Praia')).toEqual({ name: 'Saída de Praia', variation: '' });
   });
 });
