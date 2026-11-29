@@ -1,0 +1,71 @@
+/* =========================================================
+   SEÇÃO EDITORIAL: foto e texto lado a lado
+   Usada na home, em Sobre e na chamada final. O texto nunca fica
+   sobre a foto; o fundo liso (areia ou escuro) faz o contraste.
+   ========================================================= */
+.feature {
+  padding: 80px 0;
+}
+.feature--sand {
+  background: var(--sand);
+}
+.feature--dark {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.8);
+}
+.feature--dark h2 {
+  color: #fff;
+}
+
+.feature-split {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 440px);
+  justify-content: center;
+  align-items: center;
+  gap: 96px;
+}
+.feature-split--reverse .feature-split__media {
+  order: 2;
+}
+/* Todas as fotos na mesma proporção. `--focus` escolhe o ponto do recorte. */
+.feature-split__media img {
+  width: 100%;
+  aspect-ratio: 658 / 921;
+  object-fit: cover;
+  object-position: var(--focus, center);
+}
+.feature-split__content h6 {
+  color: var(--gold-dark);
+  margin: 0 0 16px;
+}
+.feature--dark .feature-split__content h6 {
+  color: var(--gold);
+}
+.feature-split__content h2 {
+  margin: 0 0 20px;
+}
+/* Títulos longos (frases) ficam um degrau menores. */
+.feature-split__content--long h2 {
+  font-size: var(--fs-2xl);
+}
+.feature-split__content p {
+  margin: 0 0 32px;
+}
+
+@media (max-width: 921px) {
+  .feature {
+    padding: 56px 0;
+  }
+  .feature-split {
+    grid-template-columns: minmax(0, 480px);
+    gap: 32px;
+    text-align: center;
+  }
+  .feature-split--reverse .feature-split__media {
+    order: 0;
+  }
+  /* Parágrafo longo centralizado cansa a leitura no celular. */
+  .feature-split__content--long {
+    text-align: left;
+  }
+}

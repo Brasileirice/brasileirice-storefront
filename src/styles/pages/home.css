@@ -83,51 +83,6 @@
   margin-bottom: 41px;
 }
 
-/* Acessórios: foto e texto lado a lado sobre fundo areia, sem foto de fundo competindo. */
-.feature-acessorios {
-  background: var(--sand);
-  padding: 80px 0;
-}
-.feature-split {
-  display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 440px);
-  justify-content: center;
-  align-items: center;
-  gap: 96px;
-}
-/* As duas fotos ficam na mesma proporção, para as seções conversarem. */
-.feature-split__media img {
-  width: 100%;
-  aspect-ratio: 658 / 921;
-  object-fit: cover;
-}
-.feature-split__content h6 {
-  color: var(--gold-dark);
-  margin: 0 0 16px;
-}
-.feature-split__content h2 {
-  margin: 0 0 20px;
-}
-.feature-split__content p {
-  margin: 0 0 32px;
-}
-
-/* Resort: mesmo desenho de Acessórios, espelhado e em fundo escuro para alternar o ritmo. */
-.feature-resort {
-  background: var(--ink);
-  color: rgba(255, 255, 255, 0.8);
-  padding: 80px 0;
-}
-.feature-resort h2 {
-  color: #fff;
-}
-.feature-resort .feature-split__content h6 {
-  color: var(--gold);
-}
-.feature-split--reverse .feature-split__media {
-  order: 2;
-}
-
 .cta .container {
   display: flex;
   justify-content: flex-end;
@@ -148,21 +103,6 @@
 .cta-box h6 {
   color: #fff;
   margin: 0;
-}
-
-@media (max-width: 921px) {
-  .feature-acessorios,
-  .feature-resort {
-    padding: 56px 0;
-  }
-  .feature-split--reverse .feature-split__media {
-    order: 0;
-  }
-  .feature-split {
-    grid-template-columns: minmax(0, 480px);
-    gap: 32px;
-    text-align: center;
-  }
 }
 
 @media (max-width: 767px) {
