@@ -71,7 +71,6 @@
 .contact-form button:active,
 .coupon-form button:active,
 .shipping-calc button:active,
-.product-card__quick:active,
-.search button:active {
+.product-card__quick:active {
   scale: 0.96;
 }

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '@/assets/images/brand/logo.webp';
 import { CartCount } from '@/components/cart/CartCount';
-import { SearchBox } from '@/components/search/SearchBox';
+import { SearchOverlay } from '@/components/search/SearchOverlay';
 import { Icon } from '@/components/ui/Icon';
 import { STORE } from '@/config/store';
 import { routes } from '@/lib/routes';
@@ -23,10 +23,22 @@ const menu = (await getCatalog()).categories.filter((category) => category.showI
 <header class="site-header" id="masthead">
   <div class="header-desktop">
     <div class="header-main">
+      <div class="header-main__start">
+        <a
+          class="header-action header-action--search"
+          href={routes.shop()}
+          data-open-search
+          aria-haspopup="dialog"
+        >
+          <span class="header-action__label">Buscar</span>
+          <span class="header-action__icon">
+            <Icon name="search" />
+          </span>
+        </a>
+      </div>
       <a class="header-logo" href={routes.home()}>
         <Image src={logo} alt={STORE.name} width={270} loading="eager" />
       </a>
-      <SearchBox id="search-desktop" client:idle />
       <HeaderActions>
         <CartCount class="header-action__badge" describe bump client:only="preact" />
       </HeaderActions>
@@ -50,7 +62,7 @@ const menu = (await getCatalog()).categories.filter((category) => category.showI
 
   <div class="header-mobile">
     <div class="header-mobile__row">
-      <div>
+      <div class="header-mobile__start">
         <button
           class="menu-toggle"
           type="button"
@@ -65,6 +77,17 @@ const menu = (await getCatalog()).categories.filter((category) => category.showI
             <Icon name="close" />
           </span>
         </button>
+        <a
+          class="header-action header-action--search"
+          href={routes.shop()}
+          data-open-search
+          aria-haspopup="dialog"
+        >
+          <span class="header-action__label">Buscar</span>
+          <span class="header-action__icon">
+            <Icon name="search" />
+          </span>
+        </a>
       </div>
       <a class="header-logo" href={routes.home()}>
         <Image src={logo} alt={STORE.name} width={312} loading="eager" />
@@ -87,9 +110,9 @@ const menu = (await getCatalog()).categories.filter((category) => category.showI
         ))}
       </ul>
     </nav>
-    <SearchBox id="search-mobile" client:idle />
   </div>
 </header>
+<SearchOverlay client:idle />
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');

@@ -25,15 +25,20 @@
   padding-top: 20px;
   box-shadow: 0 10px 10px -8px rgba(0, 0, 0, 0.5);
 }
+/* Busca à esquerda, logo ao centro, conta e carrinho à direita. */
 .header-main {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 640px) 1fr;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 40px;
   padding: 10px 45px 25px;
 }
+.header-main__start {
+  display: flex;
+  align-items: center;
+}
 .header-logo img {
-  width: 135px;
+  width: 150px;
   height: auto;
 }
 .header-actions {
@@ -218,6 +223,10 @@
   }
   .header-mobile__row .header-actions {
     gap: 0;
+  }
+  .header-mobile__start {
+    display: flex;
+    align-items: center;
   }
   /* No celular só o ícone aparece; o rótulo continua para leitores de tela. */
   .header-mobile__row .header-action__label {
