@@ -39,20 +39,25 @@
   margin: 0 6px;
 }
 
-/* Hero das páginas institucionais (Sobre / Contato) */
-.hero {
-  min-height: 570px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-size: cover;
-  background-position: center;
-  text-align: center;
-  padding: 0 24px;
+/* Topo das páginas institucionais (Sobre / Contato): título e, abaixo, a foto. */
+.page-hero {
+  padding-top: 64px;
 }
-.hero h1 {
-  color: #fff;
+.page-hero__text {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.page-hero__text h6 {
+  color: var(--gold-dark);
+  margin: 0 0 12px;
+}
+.page-hero__text h1 {
   margin: 0;
+}
+.page-hero__image {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
 }
 
 /* Título simples (produto, carrinho, checkout, conta) */
@@ -82,7 +87,13 @@
   .page-banner {
     padding: 70px 24px;
   }
-  .hero {
-    min-height: 380px;
+  .page-hero {
+    padding-top: 40px;
+  }
+  .page-hero__text {
+    margin-bottom: 24px;
+  }
+  .page-hero__image {
+    aspect-ratio: 4 / 3;
   }
 }

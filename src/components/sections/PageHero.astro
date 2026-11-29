@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  /** Linha pequena acima do título. */
+  eyebrow?: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+const { title, eyebrow, image, alt } = Astro.props;
+---
+
+<!-- Título sobre fundo branco e foto logo abaixo, sem texto por cima da imagem. -->
+<section class="page-hero">
+  <div class="container page-hero__text">
+    {eyebrow && <h6>{eyebrow}</h6>}
+    <h1>{title}</h1>
+  </div>
+  <div class="container">
+    <Image
+      class="page-hero__image"
+      src={image}
+      alt={alt}
+      widths={[800, 1200, 1600]}
+      sizes="(max-width: 1240px) 100vw, 1200px"
+      loading="eager"
+    />
+  </div>
+</section>
