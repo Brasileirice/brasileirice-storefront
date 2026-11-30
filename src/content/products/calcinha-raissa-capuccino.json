@@ -1,0 +1,80 @@
+{
+  "id": 9007,
+  "name": "Calcinha Raissa Capuccino",
+  "sku": "MOCK-9007",
+  "price": 139,
+  "releaseOrder": 5043,
+  "categories": ["calcinhas"],
+  "images": [
+    {
+      "src": "../../assets/images/products/instagram/calcinha-raissa-capuccino.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Calcinha com forro duplo, laterais confortáveis e acabamento delicado.</p>",
+  "descriptionHtml": "<p>Calcinha com forro duplo, laterais confortáveis e acabamento delicado.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90025,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 139,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90026,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 139,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90027,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 139,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90028,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 139,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "200 g"
+  }
+}

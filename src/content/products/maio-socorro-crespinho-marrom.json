@@ -1,0 +1,80 @@
+{
+  "id": 9013,
+  "name": "Maiô Socorro Crespinho Marrom",
+  "sku": "MOCK-9013",
+  "price": 329,
+  "releaseOrder": 5353,
+  "categories": ["maios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/instagram/maio-socorro-crespinho-marrom.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Maiô com bojo removível, costas abertas e tecido com proteção UV.</p>",
+  "descriptionHtml": "<p>Maiô com bojo removível, costas abertas e tecido com proteção UV.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90049,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 329,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90050,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 329,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90051,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 329,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90052,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 329,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "150 g"
+  }
+}

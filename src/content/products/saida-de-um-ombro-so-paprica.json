@@ -1,0 +1,80 @@
+{
+  "id": 9021,
+  "name": "Saída de Um Ombro Só Páprica",
+  "sku": "MOCK-9021",
+  "price": 239,
+  "releaseOrder": 5223,
+  "categories": ["saida-praia"],
+  "images": [
+    {
+      "src": "../../assets/images/products/instagram/saida-de-um-ombro-so-paprica.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Saída de praia leve, que vai da areia ao fim de tarde.</p>",
+  "descriptionHtml": "<p>Saída de praia leve, que vai da areia ao fim de tarde.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90085,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 239,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90086,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 239,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90087,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 239,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90088,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 239,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "250 g"
+  }
+}

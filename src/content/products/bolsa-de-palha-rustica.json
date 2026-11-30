@@ -1,0 +1,54 @@
+{
+  "id": 9039,
+  "name": "Bolsa de Palha Rústica",
+  "sku": "MOCK-9039",
+  "price": 219,
+  "releaseOrder": 5391,
+  "categories": ["acessorios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/instagram/bolsa-de-palha-rustica.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p>",
+  "descriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Cor",
+      "terms": [
+        {
+          "slug": "natural",
+          "name": "Natural"
+        },
+        {
+          "slug": "off-white",
+          "name": "Off White"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90146,
+      "attributes": {
+        "Cor": "natural"
+      },
+      "price": 219,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90147,
+      "attributes": {
+        "Cor": "off-white"
+      },
+      "price": 219,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "300 g"
+  }
+}

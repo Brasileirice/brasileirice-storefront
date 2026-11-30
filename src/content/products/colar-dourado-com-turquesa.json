@@ -1,0 +1,21 @@
+{
+  "id": 9044,
+  "name": "Colar Dourado com Turquesa",
+  "sku": "MOCK-9044",
+  "price": 119,
+  "releaseOrder": 5236,
+  "categories": ["acessorios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/instagram/colar-dourado-com-turquesa.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p>",
+  "descriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "400 g"
+  }
+}

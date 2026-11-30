@@ -1,0 +1,80 @@
+{
+  "id": 9018,
+  "name": "Calça em Tule Rio",
+  "sku": "MOCK-9018",
+  "price": 229,
+  "releaseOrder": 5032,
+  "categories": ["saida-praia"],
+  "images": [
+    {
+      "src": "../../assets/images/products/instagram/calca-em-tule-rio.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Saída de praia leve, que vai da areia ao fim de tarde.</p>",
+  "descriptionHtml": "<p>Saída de praia leve, que vai da areia ao fim de tarde.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90073,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90074,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90075,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90076,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 229,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "250 g"
+  }
+}

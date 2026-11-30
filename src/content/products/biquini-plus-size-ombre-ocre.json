@@ -1,0 +1,67 @@
+{
+  "id": 9033,
+  "name": "Biquíni Plus Size Ombré Ocre",
+  "sku": "MOCK-9033",
+  "price": 239,
+  "releaseOrder": 5032,
+  "categories": ["plus-size"],
+  "images": [
+    {
+      "src": "../../assets/images/products/instagram/biquini-plus-size-ombre-ocre.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Modelagem plus size com sustentação reforçada e caimento confortável.</p>",
+  "descriptionHtml": "<p>Modelagem plus size com sustentação reforçada e caimento confortável.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "g1",
+          "name": "G1"
+        },
+        {
+          "slug": "g2",
+          "name": "G2"
+        },
+        {
+          "slug": "g3",
+          "name": "G3"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90137,
+      "attributes": {
+        "Tamanho": "g1"
+      },
+      "price": 239,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90138,
+      "attributes": {
+        "Tamanho": "g2"
+      },
+      "price": 239,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90139,
+      "attributes": {
+        "Tamanho": "g3"
+      },
+      "price": 239,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "300 g"
+  }
+}

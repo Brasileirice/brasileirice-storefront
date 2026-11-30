@@ -1,0 +1,21 @@
+{
+  "id": 9042,
+  "name": "Chapéu Cowboy de Palha",
+  "sku": "MOCK-9042",
+  "price": 179,
+  "releaseOrder": 5014,
+  "categories": ["acessorios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/instagram/chapeu-cowboy-de-palha.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p>",
+  "descriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "200 g"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": 9019,
+  "name": "Saia Macelo Marrocos",
+  "sku": "MOCK-9019",
+  "price": 249,
+  "releaseOrder": 5119,
+  "categories": ["saida-praia"],
+  "images": [
+    {
+      "src": "../../assets/images/products/instagram/saia-macelo-marrocos.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Saída de praia leve, que vai da areia ao fim de tarde.</p>",
+  "descriptionHtml": "<p>Saída de praia leve, que vai da areia ao fim de tarde.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90077,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 249,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90078,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 249,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90079,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 249,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90080,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 249,
+      "inStock": false,
+      "stock": 0
+    }
+  ],
+  "details": {
+    "Peso": "200 g"
+  }
+}
