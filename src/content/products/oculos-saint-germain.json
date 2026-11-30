@@ -1,0 +1,21 @@
+{
+  "id": 9045,
+  "name": "Óculos Saint Germain",
+  "sku": "MOCK-9045",
+  "price": 249,
+  "releaseOrder": 5021,
+  "categories": ["acessorios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/oculos-saint-germain.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p>",
+  "descriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "150 g"
+  }
+}

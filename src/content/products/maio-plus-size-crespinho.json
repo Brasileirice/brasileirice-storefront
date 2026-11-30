@@ -1,0 +1,71 @@
+{
+  "id": 9034,
+  "name": "Maiô Plus Size Crespinho",
+  "sku": "MOCK-9034",
+  "price": 319,
+  "releaseOrder": 5249,
+  "categories": ["plus-size"],
+  "images": [
+    {
+      "src": "../../assets/images/products/maio-nancy-verde-croco-2.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/maio-nancy-verde-croco-1.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Modelagem plus size com sustentação reforçada e caimento confortável.</p>",
+  "descriptionHtml": "<p>Modelagem plus size com sustentação reforçada e caimento confortável.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "g1",
+          "name": "G1"
+        },
+        {
+          "slug": "g2",
+          "name": "G2"
+        },
+        {
+          "slug": "g3",
+          "name": "G3"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90140,
+      "attributes": {
+        "Tamanho": "g1"
+      },
+      "price": 319,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90141,
+      "attributes": {
+        "Tamanho": "g2"
+      },
+      "price": 319,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90142,
+      "attributes": {
+        "Tamanho": "g3"
+      },
+      "price": 319,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "200 g"
+  }
+}

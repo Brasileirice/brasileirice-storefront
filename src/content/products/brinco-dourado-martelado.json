@@ -1,0 +1,21 @@
+{
+  "id": 9043,
+  "name": "Brinco Dourado Martelado",
+  "sku": "MOCK-9043",
+  "price": 89,
+  "releaseOrder": 5056,
+  "categories": ["acessorios"],
+  "images": [
+    {
+      "src": "../../assets/images/home/destaque-acessorios.jpg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p>",
+  "descriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "400 g"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": 9028,
+  "name": "Bermuda Estampa Pavão",
+  "sku": "MOCK-9028",
+  "price": 199,
+  "releaseOrder": 5106,
+  "categories": ["masculino"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/bermuda-estampa-pavao.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Peça masculina em tecido de secagem rápida, com proteção UV.</p>",
+  "descriptionHtml": "<p>Peça masculina em tecido de secagem rápida, com proteção UV.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "38",
+          "name": "38"
+        },
+        {
+          "slug": "40",
+          "name": "40"
+        },
+        {
+          "slug": "42",
+          "name": "42"
+        },
+        {
+          "slug": "44",
+          "name": "44"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90113,
+      "attributes": {
+        "Tamanho": "38"
+      },
+      "price": 199,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90114,
+      "attributes": {
+        "Tamanho": "40"
+      },
+      "price": 199,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90115,
+      "attributes": {
+        "Tamanho": "42"
+      },
+      "price": 199,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90116,
+      "attributes": {
+        "Tamanho": "44"
+      },
+      "price": 199,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "300 g"
+  }
+}

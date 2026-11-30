@@ -1,0 +1,93 @@
+{
+  "id": 9030,
+  "name": "Maiô Infantil Listrado",
+  "sku": "MOCK-9030",
+  "price": 129,
+  "releaseOrder": 5356,
+  "categories": ["infantil"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/maio-infantil-listrado.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Peça infantil com proteção UV e tecido macio, pensada para brincar à vontade.</p>",
+  "descriptionHtml": "<p>Peça infantil com proteção UV e tecido macio, pensada para brincar à vontade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "2",
+          "name": "2"
+        },
+        {
+          "slug": "4",
+          "name": "4"
+        },
+        {
+          "slug": "6",
+          "name": "6"
+        },
+        {
+          "slug": "8",
+          "name": "8"
+        },
+        {
+          "slug": "10",
+          "name": "10"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90122,
+      "attributes": {
+        "Tamanho": "2"
+      },
+      "price": 129,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90123,
+      "attributes": {
+        "Tamanho": "4"
+      },
+      "price": 129,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90124,
+      "attributes": {
+        "Tamanho": "6"
+      },
+      "price": 129,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90125,
+      "attributes": {
+        "Tamanho": "8"
+      },
+      "price": 129,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90126,
+      "attributes": {
+        "Tamanho": "10"
+      },
+      "price": 129,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "200 g"
+  }
+}

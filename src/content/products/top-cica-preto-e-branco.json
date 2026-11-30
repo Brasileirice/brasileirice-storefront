@@ -1,0 +1,84 @@
+{
+  "id": 9005,
+  "name": "Top Ciça Preto e Branco",
+  "sku": "MOCK-9005",
+  "price": 175,
+  "releaseOrder": 5313,
+  "categories": ["tops"],
+  "images": [
+    {
+      "src": "../../assets/images/products/top-anitta-listra-colorida-1.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/top-anitta-listra-colorida-2.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Top com bojo removível e alças ajustáveis. Forro duplo em poliamida premium.</p>",
+  "descriptionHtml": "<p>Top com bojo removível e alças ajustáveis. Forro duplo em poliamida premium.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90017,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 175,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90018,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 175,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90019,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 175,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90020,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 175,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "250 g"
+  }
+}

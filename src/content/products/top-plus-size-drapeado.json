@@ -1,0 +1,71 @@
+{
+  "id": 9035,
+  "name": "Top Plus Size Drapeado",
+  "sku": "MOCK-9035",
+  "price": 179,
+  "releaseOrder": 5375,
+  "categories": ["plus-size"],
+  "images": [
+    {
+      "src": "../../assets/images/products/top-barbara-onca-chic-2.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/top-barbara-onca-chic.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Modelagem plus size com sustentação reforçada e caimento confortável.</p>",
+  "descriptionHtml": "<p>Modelagem plus size com sustentação reforçada e caimento confortável.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "g1",
+          "name": "G1"
+        },
+        {
+          "slug": "g2",
+          "name": "G2"
+        },
+        {
+          "slug": "g3",
+          "name": "G3"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90143,
+      "attributes": {
+        "Tamanho": "g1"
+      },
+      "price": 179,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90144,
+      "attributes": {
+        "Tamanho": "g2"
+      },
+      "price": 179,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90145,
+      "attributes": {
+        "Tamanho": "g3"
+      },
+      "price": 179,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "400 g"
+  }
+}

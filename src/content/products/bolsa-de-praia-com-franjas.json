@@ -1,0 +1,21 @@
+{
+  "id": 9040,
+  "name": "Bolsa de Praia com Franjas",
+  "sku": "MOCK-9040",
+  "price": 189,
+  "releaseOrder": 5250,
+  "categories": ["acessorios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/bolsa-de-praia-com-franjas.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p>",
+  "descriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "250 g"
+  }
+}

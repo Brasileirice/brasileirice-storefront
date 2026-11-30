@@ -1,0 +1,21 @@
+{
+  "id": 9022,
+  "name": "Pareô em Viscose Listrado",
+  "sku": "MOCK-9022",
+  "price": 129,
+  "releaseOrder": 5343,
+  "categories": ["saida-praia"],
+  "images": [
+    {
+      "src": "../../assets/images/banners/chamada-verao.jpeg",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Saída de praia leve, que vai da areia ao fim de tarde.</p>",
+  "descriptionHtml": "<p>Saída de praia leve, que vai da areia ao fim de tarde.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "200 g"
+  }
+}

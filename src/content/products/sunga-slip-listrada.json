@@ -1,0 +1,80 @@
+{
+  "id": 9025,
+  "name": "Sunga Slip Listrada",
+  "sku": "MOCK-9025",
+  "price": 109,
+  "releaseOrder": 5044,
+  "categories": ["masculino"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/sunga-slip-listrada.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Peça masculina em tecido de secagem rápida, com proteção UV.</p>",
+  "descriptionHtml": "<p>Peça masculina em tecido de secagem rápida, com proteção UV.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90097,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 109,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90098,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 109,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90099,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 109,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90100,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 109,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "250 g"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": 9024,
+  "name": "Sunga Boxer Marinho",
+  "sku": "MOCK-9024",
+  "price": 129,
+  "releaseOrder": 5040,
+  "categories": ["masculino"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/sunga-boxer-marinho.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Peça masculina em tecido de secagem rápida, com proteção UV.</p>",
+  "descriptionHtml": "<p>Peça masculina em tecido de secagem rápida, com proteção UV.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90093,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 129,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90094,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 129,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90095,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 129,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90096,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 129,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "200 g"
+  }
+}

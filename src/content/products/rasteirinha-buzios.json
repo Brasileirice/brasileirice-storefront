@@ -1,0 +1,93 @@
+{
+  "id": 9046,
+  "name": "Rasteirinha Búzios",
+  "sku": "MOCK-9046",
+  "price": 139,
+  "releaseOrder": 5125,
+  "categories": ["acessorios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/rasteirinha-buzios.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p>",
+  "descriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "35",
+          "name": "35"
+        },
+        {
+          "slug": "36",
+          "name": "36"
+        },
+        {
+          "slug": "37",
+          "name": "37"
+        },
+        {
+          "slug": "38",
+          "name": "38"
+        },
+        {
+          "slug": "39",
+          "name": "39"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90148,
+      "attributes": {
+        "Tamanho": "35"
+      },
+      "price": 139,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90149,
+      "attributes": {
+        "Tamanho": "36"
+      },
+      "price": 139,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90150,
+      "attributes": {
+        "Tamanho": "37"
+      },
+      "price": 139,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90151,
+      "attributes": {
+        "Tamanho": "38"
+      },
+      "price": 139,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90152,
+      "attributes": {
+        "Tamanho": "39"
+      },
+      "price": 139,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "250 g"
+  }
+}

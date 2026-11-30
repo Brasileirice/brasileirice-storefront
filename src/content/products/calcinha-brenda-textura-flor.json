@@ -1,0 +1,84 @@
+{
+  "id": 9012,
+  "name": "Calcinha Brenda Textura Flor",
+  "sku": "MOCK-9012",
+  "price": 155,
+  "releaseOrder": 5029,
+  "categories": ["calcinhas"],
+  "images": [
+    {
+      "src": "../../assets/images/products/calcinha-mana-listra-colorida-2.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/calcinha-mana-listra-colorida.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Calcinha com forro duplo, laterais confortáveis e acabamento delicado.</p>",
+  "descriptionHtml": "<p>Calcinha com forro duplo, laterais confortáveis e acabamento delicado.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90045,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 155,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90046,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 155,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90047,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 155,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90048,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 155,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "300 g"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": 9014,
+  "name": "Maiô Kyra Off White",
+  "sku": "MOCK-9014",
+  "price": 299,
+  "releaseOrder": 5145,
+  "categories": ["maios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/maio-nancy-verde-croco-3.webp",
+      "alt": ""
+    },
+    {
+      "src": "../../assets/images/products/maio-nancy-verde-croco.webp",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Maiô com bojo removível, costas abertas e tecido com proteção UV.</p>",
+  "descriptionHtml": "<p>Maiô com bojo removível, costas abertas e tecido com proteção UV.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90053,
+      "attributes": {
+        "Tamanho": "p"
+      },
+      "price": 299,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90054,
+      "attributes": {
+        "Tamanho": "m"
+      },
+      "price": 299,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90055,
+      "attributes": {
+        "Tamanho": "g"
+      },
+      "price": 299,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90056,
+      "attributes": {
+        "Tamanho": "gg"
+      },
+      "price": 299,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "200 g"
+  }
+}

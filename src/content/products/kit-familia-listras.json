@@ -1,0 +1,21 @@
+{
+  "id": 9038,
+  "name": "Kit Família Listras",
+  "sku": "MOCK-9038",
+  "price": 459,
+  "releaseOrder": 5055,
+  "categories": ["familia"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/kit-familia-listras.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Kit para combinar o look da família na praia.</p>",
+  "descriptionHtml": "<p>Kit para combinar o look da família na praia.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "250 g"
+  }
+}

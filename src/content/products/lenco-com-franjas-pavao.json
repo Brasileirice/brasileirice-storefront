@@ -1,0 +1,21 @@
+{
+  "id": 9047,
+  "name": "Lenço com Franjas Pavão",
+  "sku": "MOCK-9047",
+  "price": 99,
+  "releaseOrder": 5282,
+  "categories": ["acessorios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/lenco-com-franjas-pavao.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p>",
+  "descriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "400 g"
+  }
+}

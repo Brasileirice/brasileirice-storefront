@@ -1,0 +1,21 @@
+{
+  "id": 9041,
+  "name": "Chapéu Rústico com Faixa",
+  "sku": "MOCK-9041",
+  "price": 159,
+  "releaseOrder": 5215,
+  "categories": ["acessorios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/chapeu-rustico-com-faixa.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p>",
+  "descriptionHtml": "<p>Acessório para completar o look de praia e de cidade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "250 g"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": 9029,
+  "name": "Biquíni Infantil Cerejas",
+  "sku": "MOCK-9029",
+  "price": 119,
+  "releaseOrder": 5194,
+  "categories": ["infantil"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/biquini-infantil-cerejas.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Peça infantil com proteção UV e tecido macio, pensada para brincar à vontade.</p>",
+  "descriptionHtml": "<p>Peça infantil com proteção UV e tecido macio, pensada para brincar à vontade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "2",
+          "name": "2"
+        },
+        {
+          "slug": "4",
+          "name": "4"
+        },
+        {
+          "slug": "6",
+          "name": "6"
+        },
+        {
+          "slug": "8",
+          "name": "8"
+        },
+        {
+          "slug": "10",
+          "name": "10"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90117,
+      "attributes": {
+        "Tamanho": "2"
+      },
+      "price": 119,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90118,
+      "attributes": {
+        "Tamanho": "4"
+      },
+      "price": 119,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90119,
+      "attributes": {
+        "Tamanho": "6"
+      },
+      "price": 119,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90120,
+      "attributes": {
+        "Tamanho": "8"
+      },
+      "price": 119,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90121,
+      "attributes": {
+        "Tamanho": "10"
+      },
+      "price": 119,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "300 g"
+  }
+}

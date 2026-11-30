@@ -1,0 +1,137 @@
+{
+  "id": 9026,
+  "name": "Bermuda Tactel Areia",
+  "sku": "MOCK-9026",
+  "price": 189,
+  "releaseOrder": 5266,
+  "categories": ["masculino"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/bermuda-tactel-areia.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Peça masculina em tecido de secagem rápida, com proteção UV.</p>",
+  "descriptionHtml": "<p>Peça masculina em tecido de secagem rápida, com proteção UV.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "38",
+          "name": "38"
+        },
+        {
+          "slug": "40",
+          "name": "40"
+        },
+        {
+          "slug": "42",
+          "name": "42"
+        },
+        {
+          "slug": "44",
+          "name": "44"
+        }
+      ]
+    },
+    {
+      "name": "Cor",
+      "terms": [
+        {
+          "slug": "areia",
+          "name": "Areia"
+        },
+        {
+          "slug": "marinho",
+          "name": "Marinho"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90101,
+      "attributes": {
+        "Tamanho": "38",
+        "Cor": "areia"
+      },
+      "price": 189,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90102,
+      "attributes": {
+        "Tamanho": "38",
+        "Cor": "marinho"
+      },
+      "price": 189,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90103,
+      "attributes": {
+        "Tamanho": "40",
+        "Cor": "areia"
+      },
+      "price": 189,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90104,
+      "attributes": {
+        "Tamanho": "40",
+        "Cor": "marinho"
+      },
+      "price": 189,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90105,
+      "attributes": {
+        "Tamanho": "42",
+        "Cor": "areia"
+      },
+      "price": 189,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90106,
+      "attributes": {
+        "Tamanho": "42",
+        "Cor": "marinho"
+      },
+      "price": 189,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90107,
+      "attributes": {
+        "Tamanho": "44",
+        "Cor": "areia"
+      },
+      "price": 189,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90108,
+      "attributes": {
+        "Tamanho": "44",
+        "Cor": "marinho"
+      },
+      "price": 189,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "300 g"
+  }
+}

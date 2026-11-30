@@ -1,0 +1,137 @@
+{
+  "id": 9015,
+  "name": "Maiô Lua Tomara que Caia",
+  "sku": "MOCK-9015",
+  "price": 279,
+  "releaseOrder": 5358,
+  "categories": ["maios"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/maio-lua-tomara-que-caia.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Maiô com bojo removível, costas abertas e tecido com proteção UV.</p>",
+  "descriptionHtml": "<p>Maiô com bojo removível, costas abertas e tecido com proteção UV.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "p",
+          "name": "P"
+        },
+        {
+          "slug": "m",
+          "name": "M"
+        },
+        {
+          "slug": "g",
+          "name": "G"
+        },
+        {
+          "slug": "gg",
+          "name": "GG"
+        }
+      ]
+    },
+    {
+      "name": "Cor",
+      "terms": [
+        {
+          "slug": "preto",
+          "name": "Preto"
+        },
+        {
+          "slug": "terracota",
+          "name": "Terracota"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90057,
+      "attributes": {
+        "Tamanho": "p",
+        "Cor": "preto"
+      },
+      "price": 279,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90058,
+      "attributes": {
+        "Tamanho": "p",
+        "Cor": "terracota"
+      },
+      "price": 279,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90059,
+      "attributes": {
+        "Tamanho": "m",
+        "Cor": "preto"
+      },
+      "price": 279,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90060,
+      "attributes": {
+        "Tamanho": "m",
+        "Cor": "terracota"
+      },
+      "price": 279,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90061,
+      "attributes": {
+        "Tamanho": "g",
+        "Cor": "preto"
+      },
+      "price": 279,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90062,
+      "attributes": {
+        "Tamanho": "g",
+        "Cor": "terracota"
+      },
+      "price": 279,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90063,
+      "attributes": {
+        "Tamanho": "gg",
+        "Cor": "preto"
+      },
+      "price": 279,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90064,
+      "attributes": {
+        "Tamanho": "gg",
+        "Cor": "terracota"
+      },
+      "price": 279,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "400 g"
+  }
+}

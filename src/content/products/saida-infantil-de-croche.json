@@ -1,0 +1,93 @@
+{
+  "id": 9032,
+  "name": "Saída Infantil de Crochê",
+  "sku": "MOCK-9032",
+  "price": 99,
+  "releaseOrder": 5271,
+  "categories": ["infantil"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/saida-infantil-de-croche.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Peça infantil com proteção UV e tecido macio, pensada para brincar à vontade.</p>",
+  "descriptionHtml": "<p>Peça infantil com proteção UV e tecido macio, pensada para brincar à vontade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "2",
+          "name": "2"
+        },
+        {
+          "slug": "4",
+          "name": "4"
+        },
+        {
+          "slug": "6",
+          "name": "6"
+        },
+        {
+          "slug": "8",
+          "name": "8"
+        },
+        {
+          "slug": "10",
+          "name": "10"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90132,
+      "attributes": {
+        "Tamanho": "2"
+      },
+      "price": 99,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90133,
+      "attributes": {
+        "Tamanho": "4"
+      },
+      "price": 99,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90134,
+      "attributes": {
+        "Tamanho": "6"
+      },
+      "price": 99,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90135,
+      "attributes": {
+        "Tamanho": "8"
+      },
+      "price": 99,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90136,
+      "attributes": {
+        "Tamanho": "10"
+      },
+      "price": 99,
+      "inStock": true,
+      "stock": null
+    }
+  ],
+  "details": {
+    "Peso": "400 g"
+  }
+}

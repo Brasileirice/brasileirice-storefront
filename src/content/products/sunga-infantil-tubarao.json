@@ -1,0 +1,93 @@
+{
+  "id": 9031,
+  "name": "Sunga Infantil Tubarão",
+  "sku": "MOCK-9031",
+  "price": 89,
+  "releaseOrder": 5383,
+  "categories": ["infantil"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/sunga-infantil-tubarao.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Peça infantil com proteção UV e tecido macio, pensada para brincar à vontade.</p>",
+  "descriptionHtml": "<p>Peça infantil com proteção UV e tecido macio, pensada para brincar à vontade.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [
+    {
+      "name": "Tamanho",
+      "terms": [
+        {
+          "slug": "2",
+          "name": "2"
+        },
+        {
+          "slug": "4",
+          "name": "4"
+        },
+        {
+          "slug": "6",
+          "name": "6"
+        },
+        {
+          "slug": "8",
+          "name": "8"
+        },
+        {
+          "slug": "10",
+          "name": "10"
+        }
+      ]
+    }
+  ],
+  "variations": [
+    {
+      "id": 90127,
+      "attributes": {
+        "Tamanho": "2"
+      },
+      "price": 89,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90128,
+      "attributes": {
+        "Tamanho": "4"
+      },
+      "price": 89,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90129,
+      "attributes": {
+        "Tamanho": "6"
+      },
+      "price": 89,
+      "inStock": true,
+      "stock": null
+    },
+    {
+      "id": 90130,
+      "attributes": {
+        "Tamanho": "8"
+      },
+      "price": 89,
+      "inStock": false,
+      "stock": 0
+    },
+    {
+      "id": 90131,
+      "attributes": {
+        "Tamanho": "10"
+      },
+      "price": 89,
+      "inStock": false,
+      "stock": 0
+    }
+  ],
+  "details": {
+    "Peso": "200 g"
+  }
+}

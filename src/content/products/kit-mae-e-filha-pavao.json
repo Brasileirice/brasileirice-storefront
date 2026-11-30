@@ -1,0 +1,21 @@
+{
+  "id": 9036,
+  "name": "Kit Mãe e Filha Pavão",
+  "sku": "MOCK-9036",
+  "price": 299,
+  "releaseOrder": 5284,
+  "categories": ["familia"],
+  "images": [
+    {
+      "src": "../../assets/images/products/mock/kit-mae-e-filha-pavao.png",
+      "alt": ""
+    }
+  ],
+  "shortDescriptionHtml": "<p>Kit para combinar o look da família na praia.</p>",
+  "descriptionHtml": "<p>Kit para combinar o look da família na praia.</p><p>Produto de demonstração: nome, preço e foto são provisórios.</p>",
+  "attributes": [],
+  "variations": [],
+  "details": {
+    "Peso": "200 g"
+  }
+}

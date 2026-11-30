@@ -46,5 +46,11 @@
     "name": "Saídas de Praia",
     "order": 8,
     "showInMenu": false
+  },
+  {
+    "id": "acessorios",
+    "name": "Acessórios",
+    "order": 9,
+    "showInMenu": true
   }
 ]
