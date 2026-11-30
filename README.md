@@ -131,6 +131,9 @@ opcionais do build:
 | `SITE_URL`  | Domínio público; habilita URL canônica, imagens absolutas e sitemap         |
 | `BASE_PATH` | Subpasta, quando o site não fica na raiz (ex.: `/brasileirice-storefront/`) |
 
+Cada push na `main` publica o site no GitHub Pages
+(`.github/workflows/pages.yml`), que preenche as duas variáveis sozinho.
+
 ## Limitações atuais
 
 Dependem do back-end, que ainda não existe.
